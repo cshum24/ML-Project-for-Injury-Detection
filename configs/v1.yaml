@@ -1,5 +1,5 @@
 model: yolo11n.pt
-data: dataset/data.yaml
+data: data/clean/data.yaml
 project: runs
 name: v1
 epochs: 100

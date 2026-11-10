@@ -1,0 +1,20 @@
+{
+  "human_selections_applied": 96,
+  "remaining_conflicts": 0,
+  "images": 5484,
+  "splits": {
+    "train": 3783,
+    "val": 1130,
+    "test": 571
+  },
+  "unchanged_raw_files": 13599,
+  "suspected_masks_excluded": 157,
+  "empty_labels_retained": 192,
+  "validation": [
+    "All emitted labels match manifest rows",
+    "All human selections match exact chosen variants",
+    "No observed group, hash, or source-key overlap across splits",
+    "Raw checksums equal pre-review dataset",
+    "Original user export preserved byte-for-byte"
+  ]
+}

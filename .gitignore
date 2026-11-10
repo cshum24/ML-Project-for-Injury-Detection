@@ -1,6 +1,6 @@
 .venv/
 __pycache__/
 *.pt
-/dataset/
+.DS_Store
+/data/
 /runs/
-/splits/

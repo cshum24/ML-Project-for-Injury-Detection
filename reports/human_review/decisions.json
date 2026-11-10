@@ -1,0 +1,583 @@
+{
+  "schema_version": 1,
+  "dataset_id": "ea6c8cb3f7d2600f37e2430832273fc9422137e863e4020c96fc36fee9e176c4",
+  "exported_at": "2026-11-10T08:34:13.950Z",
+  "decisions": {
+    "2103abd52cb2284e38b6c589c73f70d43201d65033deb8174c34bb2f921311f1": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:23:39.246Z",
+      "variant_id": "b1153889fe85e287"
+    },
+    "29d3818dbce213aa7b559fd7425c94523f1fc095035a00c2831371db60a27d19": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:24:01.291Z",
+      "variant_id": "7b70ad2e631ef3b0"
+    },
+    "2cbce3dd04b5b8beb8871ca87101ec89619ce93dcca93c6eefb6e14e3ce0ba2d": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:24:09.232Z",
+      "variant_id": "50e1d289532b7ffb"
+    },
+    "334961b42f8dbd0206fb05e68521aff9e2ae78d9892098fc7cc91c89a253e128": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:24:21.041Z",
+      "variant_id": "75ae6ae2f58f8c72"
+    },
+    "358f5ac336d47df703dccfa156964bb6679586102e1f6107a991b44cb33b88f8": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:24:32.232Z",
+      "variant_id": "1b3e82dc4bd0e08f"
+    },
+    "3b97b6dd2c006d5f9644e3d7204a1f886bf158fd2c9337d25e39328c5281024f": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:24:38.495Z",
+      "variant_id": "637250a0dd45787e"
+    },
+    "4d3a30e7efd4e74a5ddc7edbd16a30e9df667ab410e1faa2b0a0480143b54d6f": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:24:45.715Z",
+      "variant_id": "b823b457e0f559c1"
+    },
+    "540a8f0709384495e1596b02bea69b9c82eee909979d6c247949fdfdb5fcce41": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:24:50.374Z",
+      "variant_id": "decdfc7ec919050e"
+    },
+    "6687a056628c002985a913d36a92eeef63365d6445766e1c66d20cb156a5f695": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:24:57.861Z",
+      "variant_id": "2461034af475a6e8"
+    },
+    "6ec7ee4034abed8b2e72c71558e1091a43843e50b66024a170d89aeafe975fc4": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:25:09.628Z",
+      "variant_id": "c9918c0e91c77523"
+    },
+    "84a1ba43ce74f6c77efd92e8abc0092aa37876dc68d12fbed98184a3f829a910": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:25:16.661Z",
+      "variant_id": "c7dea7b708f8e78d"
+    },
+    "a0a93442e3ab19f5751f2880f28b2ca1f94dbe6d679953750246afe5ab5b965f": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:25:22.490Z",
+      "variant_id": "16676279f4df3550"
+    },
+    "b0497f6d4403e6aa9d558fc6fa23ca82d4bbb039a15c6d45215b6c4d0f38216f": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:25:27.961Z",
+      "variant_id": "e5294ed6178582a8"
+    },
+    "b20e026b9fb9b5f729417b5ccd05b2c4d1742b0a88339f73e03207a2e9ffe19d": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:25:34.148Z",
+      "variant_id": "2a76a72d6989c07d"
+    },
+    "db821981e4286aac506326e4ec302aa2d218410a1bfd4ce3315fda126f1ccdf6": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:25:48.673Z",
+      "variant_id": "c15c3ad2c14b6117"
+    },
+    "ec7112b00f244db36adbc5110b43e5cc12688a39408e3ed40ef3109a84a5633b": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:25:55.477Z",
+      "variant_id": "ce909262a2fd7b07"
+    },
+    "f86c6fe7978f00f054d3bc2dfcaf59d26cdc50d81fa59ad8d960503641ac9f46": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:26:02.373Z",
+      "variant_id": "1d6648f8021532b5"
+    },
+    "9618dd9a405d4713a1b3ccde5412d1fe376250013af4740d769c678c8ada9a87": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:26:13.098Z",
+      "variant_id": "0fb4282181de18b1"
+    },
+    "67d0d7b2c871f96ee06714c2807936dd1cc5c40bb1a5826c9e82262ffbbc6456": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:26:17.164Z",
+      "variant_id": "e2c1d0ef55b81b41"
+    },
+    "5401a6b0eb3df742d344d466427d728478e0cf6cb483e19c9dc44005b060786e": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:26:22.423Z",
+      "variant_id": "8b6f5a9c58007c69"
+    },
+    "7fcc28faa8ab68fc65871b4a050f67a413e98d6035e939d54b92969c43c1a0b8": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:26:29.906Z",
+      "variant_id": "b54b13cbb9216729"
+    },
+    "3384f33eeed237a5ea899718ce58e1801a152d1f715a0595abcfa47a7c5a5266": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:26:35.510Z",
+      "variant_id": "83109235547fd11d"
+    },
+    "6a49ab4d76264dfd1be7876c91269483bbf2f1ea49fb3cd57bf78ee83cf776c2": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:26:41.735Z",
+      "variant_id": "9d1e6379fb916ea1"
+    },
+    "d31e1e52fddf384b50f3bedcabd777e249f851347fed8c0e9b7a02c66671a3c4": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:26:46.135Z",
+      "variant_id": "fe889e2a5d3bbc5a"
+    },
+    "95c07b41946909ce87f67a01cba0cf7e93bd679633f3a685a32c5ea989ebccda": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:26:51.905Z",
+      "variant_id": "7cfb6559f017dff4"
+    },
+    "de315e76d10fea10bbf3b1b4ddbea49c8c88057fce656f00ea6751339802503a": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:01.039Z",
+      "variant_id": "789e4d53c638e21f"
+    },
+    "5181a87bf3777c062eda8e649ed75251ac81549e71059b223ecb1de895b75587": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:12.897Z",
+      "variant_id": "583925413833b724"
+    },
+    "ab1893c18cf3359c8ee66d908e47ca2b068a0126f874de963b60df99d3d00db8": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:17.901Z",
+      "variant_id": "b2e2304530ddc109"
+    },
+    "36fb202ebd32c612abda996707ea8636c0ccbd3c4c305ff930b59b0588244dd9": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:23.659Z",
+      "variant_id": "6bd6de56908611c7"
+    },
+    "9b17a2838ad2fc8d6717ad92eac3bba99aaf9c9bdd96ecdbebcaaa3844789c31": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:31.084Z",
+      "variant_id": "303fd6f294617fc7"
+    },
+    "cbae94b0644b823a4d19c81566815d033c6a37a5638815bcaa2ee216d5fe781b": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:38.413Z",
+      "variant_id": "ef15757baf3d5b5a"
+    },
+    "460b78a25ea1b75ebbea6512d603c658bb91341874fd42d152b6b9dea2b2c11c": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:42.468Z",
+      "variant_id": "25e447def5aedc62"
+    },
+    "c8783c67dbd0948febf7cff0bbdd484e84f6bda444157748dce9546512872381": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:49.459Z",
+      "variant_id": "8da83dc71911c8a3"
+    },
+    "1dc91ed204fd65b437eef3dc46be8ac6ca222a91d3e9af9787bd452453693d2f": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:54.825Z",
+      "variant_id": "092747824a768d93"
+    },
+    "2038b97c4386d13b7fdcff53c4990393cc6c2620fd5a3dd38c29a7ad95d50982": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:27:59.263Z",
+      "variant_id": "4c2f23753ea4977e"
+    },
+    "20987238654a01c829b71ea5452634ae93fa3ff780ea43f60e239cc279be92f9": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:05.500Z",
+      "variant_id": "ffe172e9268d8594"
+    },
+    "4ca373812d6b6d7157c16a79865b65c6f4a68334d20ac466de6dc319e9062051": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:10.059Z",
+      "variant_id": "162414e09b58f227"
+    },
+    "4e3d9c2aa5806576f2cdad28be13fb5bdd3e5f86bcd82871df89de421808e17d": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:20.309Z",
+      "variant_id": "96738ca342071e8a"
+    },
+    "53604b4c108bef459e62f5fc468c3056d6a2ba2de741097e8d1d8a5e6a0f3502": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:25.133Z",
+      "variant_id": "3a9f2b2c5520a278"
+    },
+    "5c15bb6d2e7c585cfde033edab8c2f32c86c4247f16a09cc18144a0ab3189f4d": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:30.075Z",
+      "variant_id": "7429b9ce0ffdd03f"
+    },
+    "6fc174ebcb11a18b10ac2a778a35cd39a78af3bde008bccc20505b948d855cdf": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:35.504Z",
+      "variant_id": "b582e7f5e2b16042"
+    },
+    "7fc3b3c01fc6e3c1ff5d4d5fd8b48a74133662f748143abfe4fda0968e7e983d": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:40.050Z",
+      "variant_id": "ec815e5ec981c262"
+    },
+    "8341bb62a68d2c36f2f34fc7cae0916cf70b46314eb99630825227c04050cc2d": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:45.092Z",
+      "variant_id": "f50fc330ee1da0f6"
+    },
+    "856ba87d1fa3e74ee35d9fab8693f3dda04ccfff07239b0ff7f81dea04be6b1c": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:49.583Z",
+      "variant_id": "201fec459804fd31"
+    },
+    "91e087e88ee51981c47ba13e6dbbab6d20b9cfd573a4f0bc2d449643ea974c13": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:28:57.958Z",
+      "variant_id": "5d5aea8ece260e50"
+    },
+    "bd25ed3a05adc9031442162c37c6abf3a3da07f013a032d6891405c62d7a5dd7": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:29:06.716Z",
+      "variant_id": "dacacd3ce8344408"
+    },
+    "cf03cb2d760ca8f52aec988bd59a553d24ad354c63cd132380079bf7309f75e8": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:29:12.338Z",
+      "variant_id": "c8761789b31d64fd"
+    },
+    "cf4959ee91a04704bd9a7bb49c4d0d9a775978160758a3861743a97af398e189": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:29:28.549Z",
+      "variant_id": "b5aa293229ce7b71"
+    },
+    "f81a19d86db77267e6768989f6d4cacb0c502ba543e0e404d606f645fb3a9fef": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:29:34.124Z",
+      "variant_id": "dc4238d1ae33c8fa"
+    },
+    "78f07c6c0aad41406c02271e34466bc9f749cb803c4462368134878fb0e19ec9": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:29:38.257Z",
+      "variant_id": "ebacff02172415b6"
+    },
+    "0a3643020bdd05fde5eeef10601fe6d8dd153d30550d7ff84d206524f52048ac": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:29:47.045Z",
+      "variant_id": "b881955f6b1504d6"
+    },
+    "fc8716e9cd7bc3a05259324b86cf486f3a6d5136c0a83e8dfe25784c9602271a": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:29:56.170Z",
+      "variant_id": "55b13c52dd010ce6"
+    },
+    "fbf31196c7c9aee6b4e9add47e67c272c3cb05d84d51fb195c94a63f769ca81b": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:02.166Z",
+      "variant_id": "fda0dac04ea1d658"
+    },
+    "3cc70c493310f10ebd3535686c632cdb7732e3e7e235e0f6c2d4e2152003af75": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:08.953Z",
+      "variant_id": "0cfb2c821530d81f"
+    },
+    "0fa1c134c48a11001355320d3c438916d959cf4ae77afdae3185e2cbf3db6856": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:13.999Z",
+      "variant_id": "7d84aeb0e0b2bc66"
+    },
+    "024d9c23bc427f63fd54b19b5083fecd4980314a2760086a286ea4e0419c4d4c": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:20.457Z",
+      "variant_id": "559f332e5ac647c6"
+    },
+    "71b563e8ee53b006d9b0e7e172fabfddb7f69b7036edf13d43a368da331599c0": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:25.590Z",
+      "variant_id": "310f9cdf148828b4"
+    },
+    "3cec1ac86699feaf803de042fd45175aa9d6455f397ade5c4d09e793b29e366b": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:29.123Z",
+      "variant_id": "b122b5a2ef9d10ae"
+    },
+    "fb9731405159177020a46b72f7e70072d57936d63e543a4d44ccae8d58e84339": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:34.799Z",
+      "variant_id": "4b4ffb26f31b5568"
+    },
+    "ef301c42380d3dafb30969a0d807c04e38134d79307e2ab115b868de5c423328": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:39.319Z",
+      "variant_id": "1df8a28629cb62dc"
+    },
+    "1445c76e85803e8064a12ffbbb02161f0a8c031aefdfdbe11cc79ed04339d8bc": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:46.774Z",
+      "variant_id": "9a664be2e471c93d"
+    },
+    "355cf6d9983a46fd16b4bf868236a508e62533690848061e301ca3b7f9d14a76": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:53.577Z",
+      "variant_id": "9723d8ecd5ecc807"
+    },
+    "1563fb84a1c61099a498e285e0fc81c1207984c61721e13e1c61b69647bf8e39": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:30:59.919Z",
+      "variant_id": "ed21afcc53ef3764"
+    },
+    "66e50ea52aa36bdfb8062c0cfa85bb6f6cbc4918c355a5bc645bede7016bb10b": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:04.386Z",
+      "variant_id": "eb758d8fe6698d6a"
+    },
+    "8eeea734bf4a00eb1d00abfd5755c19eb4a272a2e95c5f10d0cc08eea65a2cd8": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:07.915Z",
+      "variant_id": "9fcb7ad5555a6366"
+    },
+    "f23c4d9d1fa70d64e9cbcbcb2c0aded0c299829e4f84994d3b0a3bb261baddf7": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:15.110Z",
+      "variant_id": "a807e3db982f9214"
+    },
+    "58609144be7a6f01f74a3ee3d1579e359b9c15289a7a39102b4ae13a975955ab": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:19.469Z",
+      "variant_id": "0f7a72cae9aef813"
+    },
+    "9320b0e812f9edce359fc0585e3b791d7f927bf6cd283d16e7379a495c0a5d15": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:24.352Z",
+      "variant_id": "b9a9ec70453e1f57"
+    },
+    "f9bf1f5f9e35e4acd8529915601b64f97c26480e3f98cbec88e7712d2bd8895c": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:29.728Z",
+      "variant_id": "7e3414547c290c94"
+    },
+    "7abc597b55c010e6fde765d728b29728a1c2d13e774cc7d7fd986f6a5a778c05": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:33.831Z",
+      "variant_id": "99d78e4bd1972f71"
+    },
+    "c0a3b4269ac2292aa2ed7195048dad900579753bb5358f111c84c1f62798758f": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:38.139Z",
+      "variant_id": "4e072b157ec7bb21"
+    },
+    "98ddad85ea9d145275f9ad929db7e427237a02df1bd17e2780857bfceeb80083": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:42.943Z",
+      "variant_id": "77d477889aff7a95"
+    },
+    "d84c599c5990a7e7a01d6e101ab0f98ed7840ebe6d824bcf58f14a28357e8420": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:31:47.118Z",
+      "variant_id": "bd9160926ba54cc4"
+    },
+    "02cdab4e940de6d7e3335af3da8df72c8debecefe6633aaf393071d2b529f778": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:32:00.247Z",
+      "variant_id": "2b186241479a71e5"
+    },
+    "04ab356860615720a82f502685dce98df7c0d08d50e2e1adeec53942c843e27e": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:32:08.977Z",
+      "variant_id": "7357717c2c108eb2"
+    },
+    "32024219076b07b3f5a5ad33c44085d8cb86923325dc6e90f02b7d4195f35adb": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:32:24.293Z",
+      "variant_id": "4c078dd7f8911b86"
+    },
+    "36d76b4302bf846f2830ec53e34f8690c72d5a176ecd350673257f6902af87b8": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:32:28.101Z",
+      "variant_id": "cfdfa3a9c23066d3"
+    },
+    "7243602eb3507213b2716e53447618935fca55f29905f41760f92dff153fbc1d": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:32:33.501Z",
+      "variant_id": "2a6036e855838f48"
+    },
+    "b14029168a1407cff457717dacea50d4dbd1d76316907718ae72fc7bb2a00d3b": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:32:40.343Z",
+      "variant_id": "bb5d9065395a2882"
+    },
+    "b382b4c470fdca2b26a052043c434b5d7f7a085373028f97e27e53fed231743c": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:32:45.293Z",
+      "variant_id": "07be9d3118c32ad0"
+    },
+    "eb3d5e1f6473b6ca608990ad6ef6b8fa3a0ab05e92425130031b2ddde8e30a0d": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:32:50.901Z",
+      "variant_id": "6ac60d2ff7307d02"
+    },
+    "e7d7201a1c0fe6a26c46cfaca17912520a40332043b9775da1fba587188a5e2e": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:32:56.109Z",
+      "variant_id": "18a136c79a9a5953"
+    },
+    "188b19b527a26d514f452ca583bf7d555c00a14aca78cd2d8808879e179ac90a": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:01.826Z",
+      "variant_id": "6cf514516bcdf6cd"
+    },
+    "9652799d1bff2823f4ba5e820eb780be7ece0606b8c033866c79ad4a787ae330": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:06.288Z",
+      "variant_id": "389641046e8544d9"
+    },
+    "7853d20ecd03fcf26a3a4e91ba9bcce96fde46c9c9f61e03790b815ad135cb0f": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:11.955Z",
+      "variant_id": "f3a9f824ce83bc87"
+    },
+    "4116402a500c530701a5c44b2dc92866f3a1e4a96b7befe2007d58a479fced9b": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:18.697Z",
+      "variant_id": "6e3453291adfcdc6"
+    },
+    "e0fbd7310d6320396d562239e750252022de54b0d1b1fefc7e2d5d4fd43dec9a": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:23.926Z",
+      "variant_id": "90b468aea5ae198e"
+    },
+    "92bc07cc1a47b5cc0079f435a6a6ae41c0683adfbe1c41042e9c1b89c191c8c0": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:28.355Z",
+      "variant_id": "3370d864687655e4"
+    },
+    "6a431d34a6a4ef955bbed48872a483428d2d188ed872a795f85d5963bb9a0a89": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:32.755Z",
+      "variant_id": "c8cd7d1e7a867c36"
+    },
+    "1ceaf56ca671e3a146293ffdbf9a46e3f68cb3355c7aa93049fc747a3a62070b": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:42.513Z",
+      "variant_id": "4bdf2dcab6fe95f8"
+    },
+    "2eb12cc494b24ccc48a393a2382e9677d248837608f68c7ce0b1ad8256c4169c": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:46.563Z",
+      "variant_id": "7c66be9ece661bc9"
+    },
+    "3d0302cccdc7051c7abd01576c5a3f2f313c97ddb7985c5619a65d25f07d1416": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:50.463Z",
+      "variant_id": "948bb2f3cb847bec"
+    },
+    "9b025c690b823f49f1f567e1a7d6e1434cb15445f1f504b1910e22e1366162c4": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:56.083Z",
+      "variant_id": "c3711ba2dd81557c"
+    },
+    "f68390925c48a4cb26c70594ec8a98b13eb53e023ae3cd9299da415ba904decd": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:33:59.992Z",
+      "variant_id": "41b97bd5e46b07db"
+    },
+    "44da5b84e0738cfea928187ed21115206af4ecebaca5b3f6513ee36f51446b4f": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:34:04.729Z",
+      "variant_id": "dfcf5ede690259d8"
+    },
+    "7df323dc612c294b5603f11078871daff44e0bb2d682ec075c65ac417343cf45": {
+      "action": "select",
+      "notes": "",
+      "reviewed_at": "2026-11-10T08:34:12.423Z",
+      "variant_id": "4d1701258872ad07"
+    }
+  }
+}
