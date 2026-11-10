@@ -1,0 +1,18 @@
+{
+  "status": "paused",
+  "started_at": "2026-11-10T18:29:57.659345+00:00",
+  "run_directory": "runs/v1",
+  "log": "runs/v1-training.log",
+  "arguments": "runs/v1/args.yaml",
+  "environment": "runs/v1-environment.txt",
+  "training_images": 3783,
+  "validation_images": 1130,
+  "test_split_used": false,
+  "initialization": "pretrained yolo11n.pt; not resumed from smoke-test checkpoint",
+  "device": "Apple M5 MPS",
+  "maximum_epochs": 100,
+  "early_stopping_patience": 20,
+  "status_note": "Paused after saving epoch 50; resume starts at epoch 51.",
+  "completed_epochs": 50,
+  "resume_checkpoint": "runs/v1/weights/epoch50-resume.pt"
+}
