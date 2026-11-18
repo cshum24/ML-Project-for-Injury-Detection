@@ -29,7 +29,7 @@ Run the commands below from the project root.
 - 157 suspected binary-mask files remain excluded; 192 empty-label images remain.
 
 `configs/v1.yaml` points to the final dataset. The one-epoch smoke test passed. The full baseline was launched on 2026-11-10;
-see `runs/v1/results.csv` and `runs/v1-training.log` for its progress.
+see `runs/v1/results.csv` and `runs/v1/training.log` for its progress.
 
 Preparation converts polygons to enclosing boxes, clips image boundaries, removes
 exact duplicates, and chooses existing annotation alternatives. Related sources
@@ -96,7 +96,7 @@ and batch size. Keep the training configuration, environment, results, and weigh
 Smoke test passed on 2026-11-10 using Apple M5 MPS. Its metrics and checks are
 preserved in `reports/smoke_test.json`; disposable smoke checkpoints, plots, and
 logs were removed after the full baseline started. The baseline environment is
-recorded in `runs/v1-environment.txt`.
+recorded in `runs/v1/environment.txt`.
 
 The installed Ultralytics version nests relative project paths under its runs
 directory; the commands above use an absolute project path to keep runs directly
@@ -132,8 +132,8 @@ under `runs/`.
 | `runs/v1/weights/best.pt` | Best validation checkpoint so far. |
 | `runs/v1/weights/last.pt` | Latest checkpoint, including state needed to resume while training is active. |
 | Images in `runs/v1/` | Label/batch previews and evaluation plots produced by YOLO. |
-| `runs/v1-training.log` | Live console output, progress, and warnings. |
-| `runs/v1-environment.txt` | Exact installed package versions at launch. |
+| `runs/v1/training.log` | Live console output, progress, and warnings. |
+| `runs/v1/environment.txt` | Exact installed package versions at launch. |
 | `yolo11n.pt` | Downloaded pretrained starting weights; separate from trained checkpoints. |
 | `.venv/` | Local Python environment used by the running training job. |
 | `runs/.ultralytics/`, `runs/.matplotlib/` | Runtime settings and font cache used by training. |
@@ -142,7 +142,7 @@ under `runs/`.
 To watch the active run without stopping it:
 
 ```sh
-tail -f runs/v1-training.log
+tail -f runs/v1/training.log
 ```
 
 Ctrl+C stops this log viewer only. Avoid changing data, dependencies, or run
@@ -151,15 +151,52 @@ outputs are local files excluded from Git; code, configs, and review records are
 kept in the repository for version control.
 
 
-## Resume the paused baseline
+## Training log and scheduled pause
 
-Training was paused after epoch 50, with model and optimizer state preserved in
-`runs/v1/weights/epoch50-resume.pt`. Resume toward the original 100-epoch target:
+All available console logs and historical pause metadata are consolidated in
+`runs/v1/training.log`; subsequent output appends there. Terminal-only output
+from epochs 51–66 was never recorded and cannot be recovered, but its epoch
+metrics remain in `runs/v1/results.csv`.
+
+An epoch-90 pause is scheduled. The watcher verifies the completed checkpoint,
+saves `runs/v1/weights/resume.pt` with optimizer state, updates the metadata, and
+stops training. Older numbered resume checkpoints are removed only after that
+verified replacement exists. `best.pt` and `last.pt` remain available.
+
+After the watcher confirms the pause, resume with:
 
 ```sh
 source .venv/bin/activate
-YOLO_CONFIG_DIR=runs/.ultralytics MPLCONFIGDIR=runs/.matplotlib yolo detect train model=runs/v1/weights/epoch50-resume.pt resume=True device=mps
+set -o pipefail
+YOLO_CONFIG_DIR=runs/.ultralytics MPLCONFIGDIR=runs/.matplotlib yolo detect train model=runs/v1/weights/resume.pt resume=True device=mps 2>&1 | python -u -m scripts.filter_training_log | tee -a runs/v1/training.log
 ```
 
-Use resume mode to restore training state; do not start a fresh run from these
-weights. See `reports/training_pause.json` for the checkpoint checksum and metrics.
+To view live batch progress separately:
+
+```sh
+.venv/bin/python -m scripts.watch_training
+```
+
+Ctrl+C stops only the viewer. The progress file holds one latest row, not history.
+The consolidated log keeps epoch summaries and diagnostics. Metrics, arguments,
+environment, and model checkpoints stay in their machine-readable formats under
+`runs/v1/` so training remains resumable.
+
+
+Baseline training completed all 100 epochs. Best validation mAP50–95 occurred at
+epoch 93 (36.51%; mAP50 60.69%). Final models are in `runs/v1/weights/`.
+`best.pt` and `last.pt` are optimizer-stripped final models; `resume.pt` retains
+the earlier epoch-90 training state. See `reports/baseline_training.json` and
+`reports/baseline_metrics.csv` for the completion record. The test set has not
+been evaluated.
+
+
+## Validation error analysis
+
+Validation-only evaluation of `best.pt` is complete. See
+[the analysis report](reports/validation_analysis/report.md) and
+[the annotated example gallery](reports/validation_analysis/gallery.html).
+The report covers abrasions, bruises and lacerations, confidence thresholds,
+class confusion, box overlap and size effects. Test was not evaluated.
+Full predictions and official plots stay under `runs/v1/validation_analysis/`;
+summary metrics and selected examples are under `reports/validation_analysis/`.

@@ -1,20 +1,20 @@
 {
   "status": "paused",
-  "completed_epochs": 50,
-  "next_epoch": 51,
-  "checkpoint": "runs/v1/weights/epoch50-resume.pt",
-  "sha256": "0f2136d233f50a700c557999599d60430668448fbb629e2255a87c3e37c350ff",
+  "requested_epoch": 90,
+  "completed_epochs": 90,
+  "next_epoch": 91,
+  "checkpoint": "runs/v1/weights/resume.pt",
+  "sha256": "e7874e09a1d71b543b3471bb096f59e7773a2e75c132669d0f0a68bbe1b15586",
   "optimizer_state_preserved": true,
   "original_epoch_target": 100,
   "metrics": {
-    "metrics/precision(B)": 0.5985,
-    "metrics/recall(B)": 0.55806,
-    "metrics/mAP50(B)": 0.56295,
-    "metrics/mAP50-95(B)": 0.33134,
-    "val/box_loss": 1.41241,
-    "val/cls_loss": 1.58745,
-    "val/dfl_loss": 1.69004,
-    "fitness": 0.33134
-  },
-  "note": "Stopped only after the epoch-50 checkpoint was complete. Any in-memory work beginning the next epoch is discarded."
+    "metrics/precision(B)": 0.62255,
+    "metrics/recall(B)": 0.57613,
+    "metrics/mAP50(B)": 0.59909,
+    "metrics/mAP50-95(B)": 0.36297,
+    "val/box_loss": 1.44155,
+    "val/cls_loss": 1.51492,
+    "val/dfl_loss": 1.71616,
+    "fitness": 0.36297
+  }
 }

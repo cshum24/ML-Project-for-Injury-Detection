@@ -42,5 +42,5 @@
   ],
   "original_run_directory": "runs/detect/runs/v1-smoke",
   "artifact_retention": "Summary retained; smoke checkpoints, plots, and log removed after full baseline started.",
-  "environment": "runs/v1-environment.txt"
+  "environment": "runs/v1/environment.txt"
 }
