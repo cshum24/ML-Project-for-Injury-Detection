@@ -1,0 +1,133 @@
+{
+  "method": "Saved post-training best-checkpoint validation metrics; same 1130 images; class-agnostic box matching conf0.25; no new inference/test evaluation. Source remote validation_best/metrics.json.",
+  "original_model3": {
+    "checkpoint_epoch": 89,
+    "overall_detection": {
+      "precision": 0.6403436737282822,
+      "recall": 0.5885180116298722,
+      "mAP50": 0.6077826187109363,
+      "mAP50_95": 0.36725243575930105
+    },
+    "overall_box_ap": {
+      "AP50": 0.7308871318159689,
+      "AP75": 0.4405766500147449,
+      "AP50_95": 0.4247286348764804
+    },
+    "overall_geometry": {
+      "instances": 1460,
+      "found50": 1029,
+      "found75": 753,
+      "correct_class50": 822,
+      "recall50": 0.7047945205479452,
+      "recall75": 0.5157534246575343,
+      "mean_iou_matched50": 0.8075131318057112,
+      "classification_accuracy_matched50": 0.7988338192419825
+    },
+    "per_class": {
+      "bruises": {
+        "detection": {
+          "AP50": 0.85637,
+          "AP50_95": 0.48977
+        },
+        "geometry": {
+          "instances": 130,
+          "found50": 107,
+          "found75": 72,
+          "correct_class50": 102,
+          "recall50": 0.823076923076923,
+          "recall75": 0.5538461538461539,
+          "mean_iou_matched50": 0.7878773475824489,
+          "classification_accuracy_matched50": 0.9532710280373832
+        }
+      },
+      "pressure_wounds": {
+        "detection": {
+          "AP50": 0.52987,
+          "AP50_95": 0.34482
+        },
+        "geometry": {
+          "instances": 241,
+          "found50": 190,
+          "found75": 147,
+          "correct_class50": 139,
+          "recall50": 0.7883817427385892,
+          "recall75": 0.6099585062240664,
+          "mean_iou_matched50": 0.832813600796924,
+          "classification_accuracy_matched50": 0.7315789473684211
+        }
+      },
+      "laceration": {
+        "detection": {
+          "AP50": 0.56448,
+          "AP50_95": 0.28417
+        },
+        "geometry": {
+          "instances": 26,
+          "found50": 20,
+          "found75": 11,
+          "correct_class50": 11,
+          "recall50": 0.7692307692307693,
+          "recall75": 0.4230769230769231,
+          "mean_iou_matched50": 0.75234526538656,
+          "classification_accuracy_matched50": 0.55
+        }
+      }
+    }
+  },
+  "lower_lr_model3": {
+    "checkpoint_epoch": 83,
+    "overall_detection": {
+      "mAP50": 0.6126665117827023,
+      "mAP50_95": 0.37457701106411434
+    },
+    "overall_box_ap": {
+      "AP50": 0.7323062736924741,
+      "AP75": 0.4409141585266863,
+      "AP50_95": 0.43197681786345166
+    },
+    "per_class": {
+      "bruises": {
+        "detection": {
+          "AP50": 0.88039,
+          "AP50_95": 0.50121
+        },
+        "geometry": {
+          "instances": 130,
+          "found50": 111,
+          "found75": 78,
+          "mean_iou_matched50": 0.7923185169895706
+        }
+      },
+      "pressure_wounds": {
+        "detection": {
+          "AP50": 0.4961,
+          "AP50_95": 0.32169
+        },
+        "geometry": {
+          "instances": 241,
+          "found50": 182,
+          "found75": 146,
+          "mean_iou_matched50": 0.8467802927982027
+        }
+      },
+      "laceration": {
+        "detection": {
+          "AP50": 0.58319,
+          "AP50_95": 0.29691
+        },
+        "geometry": {
+          "instances": 26,
+          "found50": 20,
+          "found75": 12,
+          "mean_iou_matched50": 0.7755999054843754
+        }
+      }
+    }
+  },
+  "training_completed_epochs": 100,
+  "workflow_completion_verified": true,
+  "all_stage_exit_codes": 0,
+  "training_automatic_shutdown_requested": true,
+  "aws_stopped_after_read_only_retrieval": true,
+  "test_evaluated": false
+}

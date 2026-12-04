@@ -1,0 +1,246 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref,url,booktabs,amsmath,amsfonts,microtype,xcolor,graphicx}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\newcommand{\ap}{AP$_{50}$}
+\newcommand{\apall}{AP$_{50:95}$}
+\title{Lighting-Aware Skin Injury Detection\\with Task-Optimized Color Correction}
+\author{Cindy Shum\\Stanford University\\\texttt{cshum24@stanford.edu}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Color correction can alter both lighting effects and useful injury cues. We compare a YOLO11n baseline (Model 1), an IA-YOLO-inspired model with learned white-balance, gamma, tone, contrast, and sharpening parameters (Model 2), and a gated enhancement model trained with a lower learning rate (final Model 3). All use the same corrected ten-class dataset. Model 2's validation gains are category-dependent, and inference-time filter ablations motivate optional enhancement. After model and checkpoint selection on validation data, we evaluate all three frozen checkpoints on 571 held-out test images. Model 3 achieves 63.29\% precision, 57.62\% recall, 59.76\% mAP$_{50}$, and 34.60\% mAP$_{50:95}$. Compared with Model 1, mAP$_{50}$ improves by 2.78 percentage points, while mAP$_{50:95}$ improves by only 0.15 points and recall decreases by 2.25 points. The test results support an improvement in mAP$_{50}$, with a much smaller advantage under the stricter metric. Controlled lighting-robustness evaluation remains future work.
+\end{abstract}
+
+\section{Introduction}
+Detecting visible skin injuries requires both identifying the injury type and locating its extent. A faint bruise may be distinguished mainly by discoloration, whereas other wounds may have more prominent edges or texture. Lighting changes can interfere with these cues; however, a correction that makes an image look more neutral need not make the injury easier to detect. The central question is therefore whether image processing optimized for the detection task improves recognition and localization.
+
+The input is an RGB photograph; the output is a set of boxes, injury labels, and confidence scores. We compare a standard detector against the same detector with learned preprocessing. Our contribution is this adaptation and its evaluation for injury photographs, including dataset review, category-level analysis, and filter interventions.
+
+The implementation uses YOLO11n rather than the proposed YOLOv5s, retains all ten categories, and learns filters from detection loss instead of inserting a pretrained white-balance network. This report covers validation experiments that informed development and a final held-out test comparison of three frozen models. Controlled lighting evaluation remains pending.
+
+\section{Related Work}
+\textbf{Wound analysis and detection.} Carri\'on et al.\ \cite{carrion2022} develop wound localization and size estimation, including evaluation on laboratory mice. This motivates separating localization from recognition, although their setting differs from our heterogeneous injury photographs. We use the same pretrained YOLO11n detector \cite{yolo11} across all three models; Models 1 and 2 share training settings to isolate preprocessing.
+
+\textbf{Learned image processing.} Deep White-Balance Editing \cite{afifi2020} corrects rendered sRGB images for a photographic objective. IA-YOLO \cite{liu2022} instead jointly trains a parameter-prediction CNN, differentiable filters, and YOLOv3 for adverse-weather detection. We adapt this task-driven design to YOLO11n, omit defogging, and bound and identity-initialize the controls. Benefits in driving scenes do not establish benefits for injury photographs.
+
+\section{Dataset}
+We use the AI--4 MiliTech object-detection dataset, published by AI First-Aid Guide on Roboflow Universe \cite{dataset}. The downloaded version lists 6,798 images and a CC BY 4.0 license. Cleaning and review produced the frozen \texttt{corrected\_v2} release in Table~\ref{tab:data}. Preparation included duplicate and source-variant grouping, conflicting-label review, and approved training annotation and collage corrections. The validation and test files are byte-identical to the earlier cleaned release. The corrected release records no source group crossing splits, but this does not establish patient-level separation.
+
+\begin{table}[ht]
+\centering
+\caption{Frozen dataset shared by all three models. The test split is evaluated only after final model selection on validation data.}
+\label{tab:data}
+\begin{tabular}{lrrr}\toprule
+ & Training & Validation & Test\\\midrule
+Images & 3,785 & 1,130 & 571\\
+Bounding boxes & 4,481 & 1,460 & 722\\\bottomrule
+\end{tabular}
+\end{table}
+
+The ten labels appear in Table~\ref{tab:class}; cuts and laceration remain separate, and ``normal'' is retained as an annotated source class. Validation contains 130 bruise, 241 pressure-wound, and only 26 laceration boxes. Pressure-wound analysis extends the proposal's traumatic-injury focus. Annotation limitations include 16 unresolved medium-priority review groups and grouped small foot wounds at limited resolution. The labels are not clinically verified.
+
+\section{Methods}
+\textbf{Model 1: corrected baseline.} We fine-tune COCO-pretrained YOLO11n on the corrected dataset. This is the baseline for every comparison in this report; results from the earlier, differently annotated dataset are excluded. YOLO11n extracts multiscale features and predicts box coordinates and class scores in a single-stage detector \cite{yolo11}.
+
+\textbf{Model 2: task-driven enhancement.} For a prepared image $x\in[0,1]^{3\times H\times W}$, the controller predicts $\theta=f_\phi(\operatorname{resize}_{256}(x))$. Five $3\times3$, stride-2 convolutions use channels $(16,32,32,32,32)$ and LeakyReLU with slope 0.1. Flattening produces 2,048 features, followed by a 64-unit hidden layer and a 14-output linear head. The parameters control three white-balance gains, one gamma exponent, eight tone-curve slopes, one contrast strength, and one sharpening strength:
+\begin{equation}
+\hat{y}=D_\psi(E(x;\theta)),\qquad
+E=S\circ C\circ T\circ G\circ W.
+\end{equation}
+Each filter acts sequentially on the detector input and preserves spatial coordinates (Figure~\ref{fig:arch}). The parameters are image-wide; they are neither per-pixel nor injury-specific. Enhancement is applied after the detector's image preparation, including augmentation and letterboxing, and remains active at inference.
+
+
+
+The output head starts at zero, giving identity processing. White-balance gains are positive and luminance-normalized; gamma lies in $[2/3,1.5]$; tone slopes are positive and normalized to mean one; contrast and unsharp strength lie in $[-0.5,0.5]$. Negative unsharp strength allows smoothing. Filters use float32 arithmetic and clip outputs to $[0,1]$. There is no auxiliary color target or enhancement loss. All three models use the standard detection objective,
+\begin{equation}
+\mathcal{L}=\lambda_{\rm box}\mathcal{L}_{\rm CIoU}
++\lambda_{\rm cls}\mathcal{L}_{\rm BCE}+\lambda_{\rm dfl}\mathcal{L}_{\rm DFL},
+\end{equation}
+combining box overlap/geometry, classification, and box-distance distribution losses. In Model 2, gradients also update $\phi$, so a useful transformation is defined by detection performance rather than visual realism.
+
+\textbf{Final Model 3: optional gated enhancement.} Model 3 retains Model 2's five filters and YOLO11n backbone, neck, and detection head. Our change is an image-conditioned module that can reduce each correction's contribution and blend the overall result with the original input. The pipeline remains sequential: white balance, gamma, tone, contrast, then sharpening. Figure~\ref{fig:model3} shows the two control heads and the bypass paths.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{figures/model3_architecture.pdf}
+\caption{Final Model 3: a shared controller predicts filter parameters and six gates. Dashed arrows carry controls; solid arrows carry image tensors or controller features. Local and global blends preserve paths to the uncorrected input. YOLO11n is unchanged.}
+\label{fig:model3}
+\end{figure}
+
+\textbf{Shared controller, two output heads.} A $256\times256$ copy of the original prepared image passes through the same five-convolution controller described for Model 2, producing a 64-dimensional feature vector $h$. The existing linear \emph{parameter head} maps $h$ to 14 controls that specify how each filter transforms the image. A new linear \emph{gate head} maps the same $h$ to six logits: five per-filter logits and one global logit. Applying a sigmoid yields $g_1,\ldots,g_5,\alpha\in(0,1)$. All controls are predicted once from the original input; the controller is not rerun after each filter. Each gate is one scalar per image, shared over RGB channels and spatial positions. The gates are independent, do not sum to one, and do not select injury classes or individual wound pixels.
+
+\textbf{Normalized filters with local bypasses.} Let $z_0=x$ and let $F_i(\cdot;\theta_i)$ be filter $i$. Each stage computes
+\begin{equation}
+u_i=F_i(z_{i-1};\theta_i),\qquad
+z_i=(1-g_i)z_{i-1}+g_iN(u_i),\quad i=1,\ldots,5.
+\label{eq:localgate}
+\end{equation}
+Here $N$ is min--max normalization, computed separately for each image using the minimum $m$ and maximum $M$ across all RGB values and pixels:
+\begin{equation}
+N(u)=\begin{cases}(u-m)/(M-m),&M-m>10^{-6},\\u,&\text{otherwise.}\end{cases}
+\end{equation}
+The shared RGB range avoids independently rescaling each channel; this is image-intensity normalization, not normalization of controller features. The parameter head determines the transformation, whereas $g_i$ determines how much of its normalized output replaces the incoming image. A small $g_i$ approaches a stage bypass even when the predicted filter parameters are non-neutral. Conversely, neutral parameters alone need not preserve the image because $N$ can still stretch its intensity range.
+
+\textbf{Global bypass and joint learning.} After all five stages, the detector receives
+\begin{equation}
+x_{\rm det}=(1-\alpha)x+\alpha z_5,\qquad\hat{y}=D_\psi(x_{\rm det}).
+\label{eq:globalgate}
+\end{equation}
+Thus $\alpha$ controls the entire enhancement pipeline, while the $g_i$ control individual stages. The filter parameter head is initialized to neutral settings, and zero-initialized gate-head weights and biases give every gate value 0.5. This is a blended initialization, not a guaranteed identity mapping because of min--max normalization. Filters, normalization, and blending use float32 arithmetic. The controller, both heads, and detector learn jointly from the standard detection loss, without target correction images or gate labels. Gates provide continuous mixing; all five filters are still computed, so they do not save inference computation through hard routing.
+
+\textbf{What is custom and what is unchanged.} Model 1 sends the prepared RGB input directly to YOLO11n. Model 2 adds our implementation of parameter-controlled sequential filters, without these gates or per-filter min--max normalization. Model 3 adds our six-output gate head, normalization, and local/global blends; the YOLO detector and detection loss remain unchanged. Gating is inspired by GDIP~\cite{kalwar2022}, whose filter outputs operate in parallel; our sequential residual design is an adaptation, not a reproduction. Final Model 3 has no controller LayerNorm, ASFF, or spatial blending network. Its lower base learning rate of 0.0005 is a training choice, not an architectural change, and the test comparison does not isolate the contribution of gating from that choice.
+
+\section{Experiments and Results}
+\subsection{Experimental setup and metrics}
+Models 1 and 2 start independently from the same pretrained \texttt{yolo11n.pt}, use the same frozen dataset, and share seed 42, 640-pixel inputs, batch size 8, AdamW \cite{adamw}, base learning rate 0.001, cosine decay with final factor 0.01, weight decay 0.0005, and three warmup epochs. The maximum is 100 epochs with early-stopping patience 20. Horizontal flipping and mosaic each have probability 0.5; mosaic is configured to close in the final ten scheduled epochs. HSV augmentation and mixup are disabled. Final Model 3 uses the same pretrained detector initialization and these settings, except that its base learning rate is 0.0005 and early stopping is disabled to complete 100 epochs. Its final seven epochs resume from the saved epoch-93 checkpoint. The runs do not implement the proposal's dedicated brightness/color-temperature augmentation experiment. Training uses an NVIDIA A10G, PyTorch 2.12.0, and Ultralytics 8.4.208.
+
+We select each run's \texttt{best.pt} using mAP$_{50:95}$ on the same 1,130 validation images. AP$_{50}$ summarizes precision--recall at intersection-over-union (IoU) threshold 0.50; AP$_{50:95}$ averages AP over thresholds 0.50 to 0.95 in steps of 0.05. mAP averages across the ten classes. These metrics require both the correct label and sufficient box overlap; they are not image-classification accuracy. We report precision, recall, mAP$_{50}$, and mAP$_{50:95}$. Precision and recall use the validator's operating-point summaries; no deployment confidence threshold is selected using test results.
+
+\begin{table}[ht]
+\centering
+\caption{Model 1 and Model 2 validation results for selected checkpoints. Scores are percentages. Precision and recall are the validator's reported operating-point summaries.}
+\label{tab:overall}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}\toprule
+Model & Precision & Recall & mAP$_{50}$ & mAP$_{50:95}$ & Best epoch & Run epochs\\\midrule
+1: YOLO11n & 64.01 & 56.57 & 58.99 & 35.92 & 89 & 100\\
+2: Enhancement + YOLO11n & 65.91 & 56.73 & 59.43 & 35.94 & 70 & 90\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Validation findings motivating Model 3}
+Model 2 improves validation mAP$_{50}$ over Model 1 by only 0.44 percentage points and mAP$_{50:95}$ by 0.02 points (Table~\ref{tab:overall}). Its laceration AP$_{50}$ increases from 44.95\% to 55.00\%, but bruise and pressure-wound AP$_{50}$ decrease by 3.26 and 6.61 points. Full category results are in Appendix~\ref{sec:supp}, Table~\ref{tab:class}. The mixed effects motivate making enhancement optional rather than assuming every correction helps every image.
+
+Fixed-checkpoint Model 2 ablations reinforce this motivation: removing white balance sharply reduces validation AP$_{50}$, whereas bypassing sharpening raises laceration AP$_{50}$ from 55.00\% to 63.89\% (Table~\ref{tab:ablation}). These are inference-time interventions without retraining, so they do not prove that learned gates will choose optimally. Model 3's per-filter gates and original-image bypass are evaluated separately through the frozen test comparison below; detailed Model 2 controls, examples, and ablations remain in the appendix.
+
+\subsection{Final held-out test evaluation}
+We freeze Model 1's epoch-89, Model 2's epoch-70, and final Model 3's epoch-83 checkpoints before evaluating the same 571 test images containing 722 annotations. Model 3 is selected using validation results, not test performance. All models use 640-pixel inputs, batch size 8, a confidence floor of 0.001 for precision--recall evaluation, NMS IoU 0.7, and at most 300 detections per image. Test-time augmentation is disabled. The evaluation uses identical images and annotations for all three models and does not update their weights.
+
+\begin{table}[ht]
+\centering
+\caption{Held-out test results for the three frozen checkpoints. Scores are percentages. Model 3 is the final lower-learning-rate model selected before testing.}
+\label{tab:test}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}\toprule
+Model & Precision & Recall & mAP$_{50}$ & mAP$_{50:95}$\\\midrule
+1: YOLO11n & 58.19 & 59.87 & 56.98 & 34.45\\
+2: Enhancement + YOLO11n & 62.52 & 52.52 & 56.85 & 33.09\\
+3: Gated enhancement, lower LR & 63.29 & 57.62 & 59.76 & 34.60\\
+\bottomrule\end{tabular}
+\end{table}
+
+Model 3 leads precision and both mAP metrics (Table~\ref{tab:test}). Relative to Model 1, precision increases by 5.11 percentage points and mAP$_{50}$ by 2.78 points, while recall decreases by 2.25 points. The mAP$_{50:95}$ gain is only 0.15 points, so the improvement is substantially smaller under the stricter metric. Model 2 has higher precision but lower recall and both mAP scores than Model 1. These test results support the preselected Model 3 as the final detector, while showing that its advantage depends on the metric; they do not establish a statistically reliable gain across training runs.
+
+\subsection{Limitations and interpretation}
+There is one training seed per model, and checkpoint selection, ablations, and repeated development analysis use the validation set. The separate test evaluation uses frozen checkpoints and does not tune weights, thresholds, or model selection. Nevertheless, a single held-out split and one seed do not establish statistical significance or generalization to a broad injury population. Source grouping reduces known duplicate leakage but cannot verify patient independence, and label ambiguity and inconsistent box extent can limit measured performance.
+
+There are no controlled illumination perturbations, lighting labels, or skin-tone subgroup evaluations, so improved AP does not establish lighting robustness. Model 2's nearly constant controls and class-specific tradeoffs do not identify which visual cues caused errors. Likewise, early stopping records a validation plateau rather than independently establishing overfitting.
+
+\section{Conclusion, Future Work and Code}
+Model 2's validation results show category-dependent effects of learned enhancement, and fixed-checkpoint ablations motivate allowing the original input to bypass correction. Final Model 3 adds gated enhancement and uses a lower learning rate. On the held-out test set, it leads precision (63.29\%), mAP$_{50}$ (59.76\%), and mAP$_{50:95}$ (34.60\%); Model 1 retains the highest recall (59.87\%). The 2.78-point mAP$_{50}$ gain over Model 1 is accompanied by only a 0.15-point mAP$_{50:95}$ gain and lower recall. We retain the Model 3 checkpoint selected before testing and interpret the outcome as a metric-dependent improvement, rather than a uniform advantage.
+
+Future work includes controlled gate/filter retraining ablations, repeated seeds, lighting perturbations, and reviewed rare-class annotations to assess generalization beyond this dataset.
+
+\noindent Code: \url{https://github.com/cshum24/ML-Project-for-Injury-Detection}.
+
+\clearpage
+\section{Contributions}
+Cindy Shum defined the project question, directed the experiment choices, reviewed annotation corrections, and interpreted the comparisons. The project work includes dataset preparation, integration of the enhancement module with YOLO11n, AWS experiment execution, and quantitative and qualitative error analysis, with AI assistance as described below. YOLO11 and the image-adaptive processing concept are credited to their original authors. \emph{This contribution statement is a draft for author confirmation before submission.}
+
+\section{AI Disclosure}
+OpenAI Codex was used for coding and debugging, experiment setup and monitoring, literature lookup, technical explanations, metric analysis, figure preparation, and drafting and organizing this report from the proposal and saved experiment artifacts. Reported numerical results come from saved experiment outputs, not generated examples. The author should review the wording, citations, contribution statement, and interpretation before submission. No claim is made that this draft has already received final author verification.
+
+\section*{References}
+\renewcommand{\bibsection}{}
+{\small\bibliographystyle{plainnat}\bibliography{references}}
+
+\clearpage
+\appendix
+\section{Supplementary Implementation and Evaluation Details}\label{sec:supp}
+\subsection{Filter parameterization}
+For raw controller outputs $r$, white-balance gains are $a_c=\exp(0.2\tanh r_c)$ and $g_c=a_c/\sum_j w_j a_j$, with luminance weights $w=(0.27,0.67,0.06)$. The filter multiplies channel $c$ by $g_c$ and clips to $[0,1]$. Gamma is $\gamma=\exp(\log(1.5)\tanh r_\gamma)$ and applies $x\mapsto x^\gamma$, with a numerical safeguard near zero. Eight positive tone slopes are predicted as $s_i=\exp(\log 2\tanh r_i)$, then normalized as $\bar{s}_i=s_i/\operatorname{mean}(s)$. The piecewise-linear curve is
+\[
+T(x)=x+\sum_{i=0}^{7}(\bar{s}_i-1)\operatorname{clip}(x-i/8,0,1/8).
+\]
+For luminance $\ell=\sum_c w_c x_c$, contrast uses $q(\ell)=0.5-0.5\cos(\pi\ell)$ and blends $x$ toward $xq(\ell)/\max(\ell,\epsilon)$ with signed strength $0.5\tanh r_{\rm contrast}$. Sharpening is $S(x)=x+\alpha(x-B_\sigma(x))$, where $\alpha=0.5\tanh r_{\rm sharpen}$ and $B_\sigma$ is a separable Gaussian blur with $\sigma=5$ and 25-pixel support. Controls have identity values at zero head output. Clipping constrains the processed image, and none of these filters changes annotation coordinates.
+
+\subsection{Model 2 validation and learned controls}
+\begin{table}[ht]
+\centering
+\caption{Ten-class validation results. $\Delta$ is Model 2 minus Model 1 in percentage points. Counts are reference boxes, not independent patients.}
+\label{tab:class}
+\small
+\begin{tabular}{lrrrrrr}\toprule
+ & & \multicolumn{3}{c}{AP$_{50}$ (\%)} & \multicolumn{2}{c}{AP$_{50:95}$ (\%)}\\
+Class & Boxes & Model 1 & Model 2 & $\Delta$ & Model 1 & Model 2\\\midrule
+Abrasions & 82 & 75.48 & 75.43 & -0.05 & 48.17 & 48.35 \\
+Bruises & 130 & 89.51 & 86.25 & -3.26 & 49.70 & 49.38 \\
+Burns & 231 & 27.38 & 29.96 & +2.58 & 11.88 & 13.74 \\
+Cuts & 56 & 74.70 & 74.70 & 0.00 & 45.65 & 47.56 \\
+Diabetic wounds & 214 & 58.02 & 59.28 & +1.26 & 37.43 & 37.10 \\
+Laceration & 26 & 44.95 & 55.00 & +10.05 & 25.13 & 28.37 \\
+Normal & 131 & 70.47 & 68.22 & -2.24 & 51.89 & 51.89 \\
+Pressure wounds & 241 & 54.29 & 47.68 & -6.61 & 35.92 & 30.27 \\
+Ulcer wounds & 171 & 46.08 & 44.30 & -1.78 & 27.43 & 25.54 \\
+Venous wounds & 178 & 49.00 & 53.43 & +4.44 & 26.00 & 27.18 \\
+\bottomrule\end{tabular}
+\end{table}
+In the inspected categories, median RGB gains are approximately $(0.785,1.100,0.851)$, gamma is 1.074--1.076, contrast is $-0.367$, and sharpening is $+0.491$, near its bound. Controls vary little across images, so this checkpoint behaves much like a shared correction recipe. Figure~\ref{fig:filters} illustrates the resulting green shift; appearance alone does not establish preservation of injury cues.
+
+\subsection{Additional fixed-checkpoint ablations}
+\begin{table}[ht]
+\centering
+\caption{Inference ablations on the same validation set. Each category has AP$_{50}$ / AP$_{50:95}$ columns (\%). Model 1 is shown for context and is independently trained.}
+\label{tab:ablation}
+\small
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{2}{c}{Bruises} & \multicolumn{2}{c}{Pressure wounds} & \multicolumn{2}{c}{Laceration}\\
+Configuration & AP$_{50}$ & AP$_{50:95}$ & AP$_{50}$ & AP$_{50:95}$ & AP$_{50}$ & AP$_{50:95}$\\\midrule
+Model 1 (reference) & 89.51 & 49.70 & 54.29 & 35.92 & 44.95 & 25.13\\\midrule
+Full Model 2 & 86.25 & 49.38 & 47.68 & 30.27 & 55.00 & 28.37 \\
+Without white balance & 43.07 & 18.61 & 35.51 & 20.55 & 15.98 & 6.78 \\
+Without gamma & 84.38 & 48.53 & 47.97 & 30.39 & 56.61 & 28.44 \\
+Without tone curve & 85.83 & 49.24 & 47.66 & 30.29 & 53.29 & 26.41 \\
+Without contrast & 86.46 & 49.13 & 47.94 & 29.70 & 53.11 & 23.21 \\
+Without sharpening & 86.54 & 50.30 & 48.77 & 29.93 & 63.89 & 33.43 \\
+All filters off & 36.83 & 15.15 & 33.78 & 18.66 & 38.71 & 15.80 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Only one filter active in the trained Model 2 pipeline. AP$_{50}$ (\%). All other stages are identity; no configuration is retrained.}
+\begin{tabular}{lrrr}\toprule
+Active filter & Bruises & Pressure wounds & Laceration\\\midrule
+White balance only & 85.89 & 47.88 & 58.88\\
+Gamma only & 39.29 & 33.37 & 38.01\\
+Tone curve only & 36.36 & 34.42 & 38.57\\
+Contrast only & 35.83 & 32.49 & 36.54\\
+Sharpening only & 40.45 & 34.26 & 14.17\\\bottomrule
+\end{tabular}
+\end{table}
+The white-balance-only result preserves much of the full model's performance, consistent with the removal analysis. These interventions do not estimate the performance of a detector trained from scratch with only that filter.
+
+\subsection{Proposal-target grouping}
+As a secondary analysis, abrasions, bruises, and merged cuts/lacerations were rescored with the same mapping and merged-class NMS. Three-group mAP$_{50}$ is 80.31\% for Model 1 and 79.54\% for Model 2; mAP$_{50:95}$ is 47.77\% and 47.89\%, respectively. These grouped metrics differ from the ten-class results and must not be confused with the bruise/pressure-wound/laceration subset. The grouped result also does not show a consistent enhancement benefit.
+
+\subsection{Evidence and reproducibility}
+The accompanying repository identifies the saved validation and test comparisons, frozen checkpoint selection, ablation, filter-inspection, dataset, and implementation records in \texttt{evidence\_manifest.json}, with SHA-256 hashes. Included vector figures allow rebuilding without image data. Models 1 and 2 have matching initial-weight and dataset hashes; the final test manifest records the three frozen checkpoint hashes. Full checkpoints and prediction caches are stored separately. This report update uses the completed saved test evaluation; no additional training or test inference was performed to edit the report.
+
+\section{Architecture and Learned Image Processing}
+
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{figures/architecture.pdf}
+\caption{Model 2. The controller and detector learn jointly from detection loss. Model 1 sends the prepared RGB image directly to YOLO11n.}
+\label{fig:arch}
+\end{figure}
+\begin{figure}[ht]
+\centering\includegraphics[width=.95\linewidth]{figures/filter_examples.pdf}
+\caption{Original inputs (top) and Model 2 outputs (bottom). For each category, the example is nearest the median image-wise mean absolute RGB change, excluding padding; examples are not selected by detection success. The green shift agrees with the learned channel gains. Images: AI First-Aid Guide \cite{dataset}; transformed by our model.}
+\label{fig:filters}
+\end{figure}
+\end{document}

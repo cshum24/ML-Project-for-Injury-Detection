@@ -1,0 +1,168 @@
+{
+  "status": "finalized",
+  "date": "2026-11-19",
+  "dataset": "data/corrected_v2",
+  "classes": [
+    "abrasions",
+    "bruises",
+    "burns",
+    "cuts",
+    "diabetic_wounds",
+    "laceration",
+    "normal",
+    "pressure_wounds",
+    "ulcer_wounds",
+    "venous_wounds"
+  ],
+  "splits": {
+    "train": {
+      "images": 3785,
+      "boxes": 4481,
+      "empty_labels": 185,
+      "images_per_class": {
+        "burns": 555,
+        "pressure_wounds": 737,
+        "diabetic_wounds": 413,
+        "ulcer_wounds": 519,
+        "normal": 242,
+        "bruises": 358,
+        "venous_wounds": 289,
+        "cuts": 178,
+        "abrasions": 228,
+        "laceration": 85
+      },
+      "boxes_per_class": {
+        "burns": 924,
+        "pressure_wounds": 801,
+        "diabetic_wounds": 487,
+        "ulcer_wounds": 558,
+        "bruises": 436,
+        "normal": 334,
+        "venous_wounds": 369,
+        "cuts": 189,
+        "abrasions": 284,
+        "laceration": 99
+      }
+    },
+    "val": {
+      "images": 1130,
+      "boxes": 1460,
+      "empty_labels": 7,
+      "images_per_class": {
+        "burns": 157,
+        "cuts": 51,
+        "pressure_wounds": 208,
+        "venous_wounds": 127,
+        "diabetic_wounds": 153,
+        "normal": 94,
+        "ulcer_wounds": 147,
+        "bruises": 102,
+        "abrasions": 66,
+        "laceration": 25
+      },
+      "boxes_per_class": {
+        "burns": 231,
+        "cuts": 56,
+        "pressure_wounds": 241,
+        "venous_wounds": 178,
+        "diabetic_wounds": 214,
+        "normal": 131,
+        "ulcer_wounds": 171,
+        "bruises": 130,
+        "abrasions": 82,
+        "laceration": 26
+      }
+    },
+    "test": {
+      "images": 571,
+      "boxes": 722,
+      "empty_labels": 0,
+      "images_per_class": {
+        "burns": 78,
+        "ulcer_wounds": 74,
+        "pressure_wounds": 104,
+        "diabetic_wounds": 72,
+        "venous_wounds": 64,
+        "normal": 55,
+        "bruises": 52,
+        "abrasions": 33,
+        "cuts": 27,
+        "laceration": 13
+      },
+      "boxes_per_class": {
+        "burns": 109,
+        "ulcer_wounds": 80,
+        "pressure_wounds": 112,
+        "diabetic_wounds": 108,
+        "venous_wounds": 101,
+        "normal": 65,
+        "bruises": 59,
+        "abrasions": 41,
+        "cuts": 30,
+        "laceration": 17
+      }
+    }
+  },
+  "total_images": 5486,
+  "source_dataset_unchanged": true,
+  "validation_test_byte_identical": true,
+  "source_groups_cross_splits": false,
+  "pilot_included": false,
+  "checksums_sha256": "2eef0a472fc8ae679b5eb382e01a3afd739d93fb5ecb080a04424863cabbca83",
+  "limitations": [
+    "16 medium-priority audit groups unchanged",
+    "Foot annotations group small wounds because of source resolution",
+    "No claim of clinical verification"
+  ],
+  "supersedes": "data/corrected_v1",
+  "additional_approved_corrections": [
+    {
+      "id": "L067",
+      "reference": "L003",
+      "rows": [
+        [
+          5,
+          0.55534375,
+          0.43879687,
+          0.71484375,
+          0.5078125
+        ]
+      ],
+      "reason": "Approved reference reflected horizontally in linked AWS chat",
+      "group": 3393,
+      "review_required": false
+    },
+    {
+      "id": "L033",
+      "reference": "L004",
+      "rows": [
+        [
+          5,
+          0.52278125,
+          0.4108125,
+          0.92839063,
+          0.69660937
+        ]
+      ],
+      "reason": "Approved reference reflected horizontally in linked AWS chat",
+      "group": 3395,
+      "review_required": false
+    },
+    {
+      "id": "L005",
+      "reference": "L077",
+      "rows": [
+        [
+          5,
+          0.52282813,
+          0.49590625,
+          0.5480625,
+          0.43215625
+        ]
+      ],
+      "reason": "Approved reference reflected horizontally in linked AWS chat",
+      "group": 3397,
+      "review_required": false
+    }
+  ]
+}

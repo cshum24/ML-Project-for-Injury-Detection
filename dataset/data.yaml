@@ -1,0 +1,15 @@
+train: train/images
+val: val/images
+test: test/images
+nc: 10
+names:
+- abrasions
+- bruises
+- burns
+- cuts
+- diabetic_wounds
+- laceration
+- normal
+- pressure_wounds
+- ulcer_wounds
+- venous_wounds

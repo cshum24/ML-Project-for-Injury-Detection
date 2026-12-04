@@ -1,0 +1,987 @@
+{
+  "status": "complete",
+  "method": "Fixed trained detector; controls predicted from original input; disabled stages set to identity; no retraining.",
+  "checkpoint": "/home/sagemaker-user/cs230-baseline/runs/model2/weights/best.pt",
+  "checkpoint_sha256": "7af0972383aa3a1b3e8c816500caac7727c09e3358fb463e868a66e5f8d4b0fa",
+  "dataset_checksums_sha256": "2eef0a472fc8ae679b5eb382e01a3afd739d93fb5ecb080a04424863cabbca83",
+  "test_evaluated": false,
+  "script_sha256": "f26ca2fc8bc89219471cd94bd2d0cbf3d3a9158ba0374b324d8ac140f85e75b0",
+  "torch": "2.12.0",
+  "ultralytics": "8.4.208",
+  "cuda": "13.0",
+  "gpu": "NVIDIA A10G",
+  "settings": {
+    "split": "val",
+    "images": 1130,
+    "imgsz": 640,
+    "batch": 8,
+    "rect": true,
+    "workers": 0,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "fixed_pr_conf": 0.25,
+    "fixed_pr_iou": 0.5
+  },
+  "variants": {
+    "full": {
+      "enabled_filters": [
+        "white_balance",
+        "gamma",
+        "tone_slopes",
+        "contrast",
+        "sharpen"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.6591109022659523,
+        "metrics/recall(B)": 0.5673499635311741,
+        "metrics/mAP50(B)": 0.5942523429679973,
+        "metrics/mAP50-95(B)": 0.3593836044247772
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.862465993809972,
+          "AP50_95": 0.4938095677671299,
+          "AP75": 0.4735756311588654,
+          "TP": 109,
+          "FP": 22,
+          "FN": 21,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.8320610687022901,
+          "recall": 0.8384615384615385
+        },
+        "pressure_wounds": {
+          "AP50": 0.4767836972538846,
+          "AP50_95": 0.3027446376615495,
+          "AP75": 0.32616108633452445,
+          "TP": 129,
+          "FP": 142,
+          "FN": 112,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.47601476014760147,
+          "recall": 0.5352697095435685
+        },
+        "laceration": {
+          "AP50": 0.5500185735015849,
+          "AP50_95": 0.2837491418569738,
+          "AP75": 0.307347921964354,
+          "TP": 15,
+          "FP": 11,
+          "FN": 11,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.5769230769230769,
+          "recall": 0.5769230769230769
+        }
+      },
+      "seconds": 14.240622780999729,
+      "predictions_sha256": "a563a9f0abbd434cf96ac62c9b477eb3669b19ce509a900fd277bfbdb03bf3cf",
+      "validation_images": 1130,
+      "reproduction_absolute_error": {
+        "metrics/mAP50(B)": 0,
+        "metrics/mAP50-95(B)": 0
+      }
+    },
+    "all_off": {
+      "enabled_filters": [],
+      "overall": {
+        "metrics/precision(B)": 0.5050435070492154,
+        "metrics/recall(B)": 0.3996659898380973,
+        "metrics/mAP50(B)": 0.35912770891106527,
+        "metrics/mAP50-95(B)": 0.19539143149999624
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.36826855150608717,
+          "AP50_95": 0.15147563946296613,
+          "AP75": 0.12221929821144702,
+          "TP": 44,
+          "FP": 27,
+          "FN": 86,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.6197183098591549,
+          "recall": 0.3384615384615385
+        },
+        "pressure_wounds": {
+          "AP50": 0.3378034580058522,
+          "AP50_95": 0.1866321988422755,
+          "AP75": 0.16954466982704358,
+          "TP": 108,
+          "FP": 133,
+          "FN": 133,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.44813278008298757,
+          "recall": 0.44813278008298757
+        },
+        "laceration": {
+          "AP50": 0.3871267599097585,
+          "AP50_95": 0.1579527112940799,
+          "AP75": 0.12407952149653574,
+          "TP": 8,
+          "FP": 2,
+          "FN": 18,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.8,
+          "recall": 0.3076923076923077
+        }
+      },
+      "seconds": 7.902986100000362,
+      "predictions_sha256": "5c07ac8484eddbde2a2dfb1ec681a8c206495b2b96b5dbfdbafa457ca12a9b2d",
+      "validation_images": 1130
+    },
+    "without_white_balance": {
+      "enabled_filters": [
+        "gamma",
+        "tone_slopes",
+        "contrast",
+        "sharpen"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.49402852162280964,
+        "metrics/recall(B)": 0.38271860394673557,
+        "metrics/mAP50(B)": 0.36466866064722614,
+        "metrics/mAP50-95(B)": 0.20706905634769865
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.4307380890465525,
+          "AP50_95": 0.1861389980028355,
+          "AP75": 0.15163968969489933,
+          "TP": 50,
+          "FP": 23,
+          "FN": 80,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.684931506849315,
+          "recall": 0.38461538461538464
+        },
+        "pressure_wounds": {
+          "AP50": 0.3551209411630964,
+          "AP50_95": 0.20552938127884052,
+          "AP75": 0.21637379682048175,
+          "TP": 100,
+          "FP": 105,
+          "FN": 141,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.4878048780487805,
+          "recall": 0.4149377593360996
+        },
+        "laceration": {
+          "AP50": 0.1597559788334726,
+          "AP50_95": 0.06784110989142414,
+          "AP75": 0.0704371586111664,
+          "TP": 3,
+          "FP": 4,
+          "FN": 23,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.42857142857142855,
+          "recall": 0.11538461538461539
+        }
+      },
+      "seconds": 9.52637202699998,
+      "predictions_sha256": "85e9e040b0ee9a3ae1101a8b1809a88cc2d6544c969811ff8ec9d34d00e8d99a",
+      "validation_images": 1130
+    },
+    "without_gamma": {
+      "enabled_filters": [
+        "white_balance",
+        "tone_slopes",
+        "contrast",
+        "sharpen"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.6700775673958526,
+        "metrics/recall(B)": 0.5461786430101293,
+        "metrics/mAP50(B)": 0.5937482784584283,
+        "metrics/mAP50-95(B)": 0.3572480439808105
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.8438376838310376,
+          "AP50_95": 0.4852806905653802,
+          "AP75": 0.47969756097202143,
+          "TP": 102,
+          "FP": 22,
+          "FN": 28,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.8225806451612904,
+          "recall": 0.7846153846153846
+        },
+        "pressure_wounds": {
+          "AP50": 0.47965094297428057,
+          "AP50_95": 0.3038988555441653,
+          "AP75": 0.33509565001570396,
+          "TP": 129,
+          "FP": 131,
+          "FN": 112,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.49615384615384617,
+          "recall": 0.5352697095435685
+        },
+        "laceration": {
+          "AP50": 0.56608787656485,
+          "AP50_95": 0.28436322217828475,
+          "AP75": 0.30094974165619326,
+          "TP": 14,
+          "FP": 12,
+          "FN": 12,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.5384615384615384,
+          "recall": 0.5384615384615384
+        }
+      },
+      "seconds": 9.512747107999985,
+      "predictions_sha256": "2efc8c8e41367e4f83fa94b2f880d8a8255d60c757257386a756e1c7f39794b7",
+      "validation_images": 1130
+    },
+    "without_tone_slopes": {
+      "enabled_filters": [
+        "white_balance",
+        "gamma",
+        "contrast",
+        "sharpen"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.6595998636333242,
+        "metrics/recall(B)": 0.564571939144968,
+        "metrics/mAP50(B)": 0.592352492529818,
+        "metrics/mAP50-95(B)": 0.35634747191166666
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.858259931578729,
+          "AP50_95": 0.49237469654509997,
+          "AP75": 0.45971147227536935,
+          "TP": 109,
+          "FP": 20,
+          "FN": 21,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.8449612403100775,
+          "recall": 0.8384615384615385
+        },
+        "pressure_wounds": {
+          "AP50": 0.47658378804230184,
+          "AP50_95": 0.30288150485168913,
+          "AP75": 0.3245245526889228,
+          "TP": 133,
+          "FP": 141,
+          "FN": 108,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.4854014598540146,
+          "recall": 0.5518672199170125
+        },
+        "laceration": {
+          "AP50": 0.5328797367648368,
+          "AP50_95": 0.26409168810354444,
+          "AP75": 0.2820591146867194,
+          "TP": 15,
+          "FP": 16,
+          "FN": 11,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.4838709677419355,
+          "recall": 0.5769230769230769
+        }
+      },
+      "seconds": 9.410919376000038,
+      "predictions_sha256": "b90872cd87c35db51fe638c0a895dc418e5a710437ab6bac21e88659f43dfe17",
+      "validation_images": 1130
+    },
+    "without_contrast": {
+      "enabled_filters": [
+        "white_balance",
+        "gamma",
+        "tone_slopes",
+        "sharpen"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.6243486370934294,
+        "metrics/recall(B)": 0.5884589522083715,
+        "metrics/mAP50(B)": 0.5891130420279259,
+        "metrics/mAP50-95(B)": 0.352035587472791
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.864628552544614,
+          "AP50_95": 0.4912689490969823,
+          "AP75": 0.4875801189755062,
+          "TP": 112,
+          "FP": 24,
+          "FN": 18,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.8235294117647058,
+          "recall": 0.8615384615384616
+        },
+        "pressure_wounds": {
+          "AP50": 0.47940460906000076,
+          "AP50_95": 0.2970124571563327,
+          "AP75": 0.32415613596512133,
+          "TP": 141,
+          "FP": 159,
+          "FN": 100,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.47,
+          "recall": 0.5850622406639004
+        },
+        "laceration": {
+          "AP50": 0.5310674335272603,
+          "AP50_95": 0.2320638026540601,
+          "AP75": 0.180661638304028,
+          "TP": 17,
+          "FP": 16,
+          "FN": 9,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.5151515151515151,
+          "recall": 0.6538461538461539
+        }
+      },
+      "seconds": 9.440146037999966,
+      "predictions_sha256": "10bae0921c32537b7d1335e8647be92989f796b635d85867a10b905ce9659a09",
+      "validation_images": 1130
+    },
+    "without_sharpen": {
+      "enabled_filters": [
+        "white_balance",
+        "gamma",
+        "tone_slopes",
+        "contrast"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.6743293063162328,
+        "metrics/recall(B)": 0.5550607579120881,
+        "metrics/mAP50(B)": 0.6058169949719231,
+        "metrics/mAP50-95(B)": 0.36370560678070857
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.8654248270016444,
+          "AP50_95": 0.5030249044923022,
+          "AP75": 0.5112697238827724,
+          "TP": 109,
+          "FP": 26,
+          "FN": 21,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.8074074074074075,
+          "recall": 0.8384615384615385
+        },
+        "pressure_wounds": {
+          "AP50": 0.4876877890802276,
+          "AP50_95": 0.29928890450837564,
+          "AP75": 0.3220572600223493,
+          "TP": 141,
+          "FP": 148,
+          "FN": 100,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.48788927335640137,
+          "recall": 0.5850622406639004
+        },
+        "laceration": {
+          "AP50": 0.6389053669598577,
+          "AP50_95": 0.3343144991743515,
+          "AP75": 0.3747385233537066,
+          "TP": 14,
+          "FP": 11,
+          "FN": 12,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.56,
+          "recall": 0.5384615384615384
+        }
+      },
+      "seconds": 9.509876919000362,
+      "predictions_sha256": "738590fee098052edb0282b112b6207017db9b06403d9be648a5e6482037358b",
+      "validation_images": 1130
+    },
+    "only_white_balance": {
+      "enabled_filters": [
+        "white_balance"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.6671086764082289,
+        "metrics/recall(B)": 0.5651263481354919,
+        "metrics/mAP50(B)": 0.6007822190084358,
+        "metrics/mAP50-95(B)": 0.3588224282529265
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.8588888821898554,
+          "AP50_95": 0.498667453863029,
+          "AP75": 0.506987688197269,
+          "TP": 108,
+          "FP": 27,
+          "FN": 22,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.8,
+          "recall": 0.8307692307692308
+        },
+        "pressure_wounds": {
+          "AP50": 0.4787831686010914,
+          "AP50_95": 0.29448240591414787,
+          "AP75": 0.3277269945588088,
+          "TP": 147,
+          "FP": 172,
+          "FN": 94,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.4608150470219436,
+          "recall": 0.6099585062240664
+        },
+        "laceration": {
+          "AP50": 0.588813222781829,
+          "AP50_95": 0.27807170576180434,
+          "AP75": 0.24611261525668304,
+          "TP": 14,
+          "FP": 13,
+          "FN": 12,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.5185185185185185,
+          "recall": 0.5384615384615384
+        }
+      },
+      "seconds": 9.432980502999726,
+      "predictions_sha256": "281c10dc7fbbfc958cf56731400e89b129d8b77d9bebca18838dc254b4099ac2",
+      "validation_images": 1130
+    },
+    "only_gamma": {
+      "enabled_filters": [
+        "gamma"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.5239080808680522,
+        "metrics/recall(B)": 0.3855513916061015,
+        "metrics/mAP50(B)": 0.3592176236642349,
+        "metrics/mAP50-95(B)": 0.19464996521770978
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.39288827551659394,
+          "AP50_95": 0.15635857911347317,
+          "AP75": 0.12322819861827794,
+          "TP": 47,
+          "FP": 27,
+          "FN": 83,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.6351351351351351,
+          "recall": 0.36153846153846153
+        },
+        "pressure_wounds": {
+          "AP50": 0.3336991056892374,
+          "AP50_95": 0.18447765833536106,
+          "AP75": 0.17660373473293706,
+          "TP": 105,
+          "FP": 142,
+          "FN": 136,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.4251012145748988,
+          "recall": 0.43568464730290457
+        },
+        "laceration": {
+          "AP50": 0.3801267596432835,
+          "AP50_95": 0.1594026524928132,
+          "AP75": 0.1372652808457238,
+          "TP": 8,
+          "FP": 3,
+          "FN": 18,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.7272727272727273,
+          "recall": 0.3076923076923077
+        }
+      },
+      "seconds": 9.49702286899992,
+      "predictions_sha256": "45414f43a851de9e885fc6e2bd33710e1f0aefeb46bee94a8605237ad8bb6fdb",
+      "validation_images": 1130
+    },
+    "only_tone_slopes": {
+      "enabled_filters": [
+        "tone_slopes"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.5036003664634616,
+        "metrics/recall(B)": 0.3973919720104957,
+        "metrics/mAP50(B)": 0.3637515394560974,
+        "metrics/mAP50-95(B)": 0.19844473993452375
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.3635882901967996,
+          "AP50_95": 0.14752473064872465,
+          "AP75": 0.11115951292156237,
+          "TP": 43,
+          "FP": 28,
+          "FN": 87,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.6056338028169014,
+          "recall": 0.33076923076923076
+        },
+        "pressure_wounds": {
+          "AP50": 0.34418040677646833,
+          "AP50_95": 0.19131988293256774,
+          "AP75": 0.17899887495598257,
+          "TP": 108,
+          "FP": 133,
+          "FN": 133,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.44813278008298757,
+          "recall": 0.44813278008298757
+        },
+        "laceration": {
+          "AP50": 0.38567212356294583,
+          "AP50_95": 0.15901731048988849,
+          "AP75": 0.12667654559743058,
+          "TP": 8,
+          "FP": 2,
+          "FN": 18,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.8,
+          "recall": 0.3076923076923077
+        }
+      },
+      "seconds": 9.476891400999648,
+      "predictions_sha256": "4d7db7f7da6d10b8b9b5c8e11a98ba6655daa35caff3dba25222ea07e4d9f1b0",
+      "validation_images": 1130
+    },
+    "only_contrast": {
+      "enabled_filters": [
+        "contrast"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.49361161976025014,
+        "metrics/recall(B)": 0.3998604675557661,
+        "metrics/mAP50(B)": 0.3642630969875705,
+        "metrics/mAP50-95(B)": 0.20457535080271805
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.35826460765179646,
+          "AP50_95": 0.150119271170351,
+          "AP75": 0.1240087499126987,
+          "TP": 43,
+          "FP": 14,
+          "FN": 87,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.7543859649122807,
+          "recall": 0.33076923076923076
+        },
+        "pressure_wounds": {
+          "AP50": 0.32488546002191176,
+          "AP50_95": 0.18730863646196033,
+          "AP75": 0.1866063464401992,
+          "TP": 94,
+          "FP": 114,
+          "FN": 147,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.4519230769230769,
+          "recall": 0.3900414937759336
+        },
+        "laceration": {
+          "AP50": 0.3654028745052437,
+          "AP50_95": 0.16278026798901307,
+          "AP75": 0.13613923206920298,
+          "TP": 6,
+          "FP": 2,
+          "FN": 20,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.75,
+          "recall": 0.23076923076923078
+        }
+      },
+      "seconds": 9.449815145999764,
+      "predictions_sha256": "d31d774257ffd47cc0a33b41149d7ca55e1034e4073fe4a6fc9367b32b85cff3",
+      "validation_images": 1130
+    },
+    "only_sharpen": {
+      "enabled_filters": [
+        "sharpen"
+      ],
+      "overall": {
+        "metrics/precision(B)": 0.4614151972496531,
+        "metrics/recall(B)": 0.3900209809171884,
+        "metrics/mAP50(B)": 0.34176629315388596,
+        "metrics/mAP50-95(B)": 0.19198406515034258
+      },
+      "classes": {
+        "bruises": {
+          "AP50": 0.40448602050562166,
+          "AP50_95": 0.1763588142562938,
+          "AP75": 0.1473143003504826,
+          "TP": 48,
+          "FP": 30,
+          "FN": 82,
+          "images": 102,
+          "instances": 130,
+          "precision": 0.6153846153846154,
+          "recall": 0.36923076923076925
+        },
+        "pressure_wounds": {
+          "AP50": 0.3426483379731894,
+          "AP50_95": 0.1942649009438635,
+          "AP75": 0.18084347598974193,
+          "TP": 101,
+          "FP": 121,
+          "FN": 140,
+          "images": 208,
+          "instances": 241,
+          "precision": 0.45495495495495497,
+          "recall": 0.4190871369294606
+        },
+        "laceration": {
+          "AP50": 0.14172144531609354,
+          "AP50_95": 0.05412242809588767,
+          "AP75": 0.025770936618784088,
+          "TP": 3,
+          "FP": 9,
+          "FN": 23,
+          "images": 25,
+          "instances": 26,
+          "precision": 0.25,
+          "recall": 0.11538461538461539
+        }
+      },
+      "seconds": 9.468271307000123,
+      "predictions_sha256": "d83de7d121ccd57041c39475585b24cd1b70ef49e201add469534457277d7c8a",
+      "validation_images": 1130
+    }
+  },
+  "checkpoint_unchanged": true,
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 42,
+    "resampling_unit": "validation image",
+    "images_per_draw": 1130,
+    "method": "Same image draws for all variants; AP recomputed per draw; confidence tie order fixed.",
+    "limitations": "Exploratory unadjusted percentile intervals. Images assumed independent; related or mirrored images may violate this. No training-seed uncertainty or external test evaluation.",
+    "point_reproduction_error_max": 0.00024981549407940284,
+    "deltas_vs_full": {
+      "all_off": {
+        "bruises": {
+          "AP50": {
+            "delta_pp": -49.41974423038849,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -58.40563794777955,
+              -40.747820519693526
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -34.23339283041638,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -39.938455569240475,
+              -28.403482318109635
+            ]
+          }
+        },
+        "pressure_wounds": {
+          "AP50": {
+            "delta_pp": -13.898023924803237,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -19.139041418080822,
+              -8.375086237282927
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -11.611243881927402,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -15.347581883778124,
+              -8.003986116533941
+            ]
+          }
+        },
+        "laceration": {
+          "AP50": {
+            "delta_pp": -16.289181359182642,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -37.72352990414412,
+              6.763505012420261
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -12.579643056289392,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -24.751938966039187,
+              0.2712478703628865
+            ]
+          }
+        }
+      },
+      "without_white_balance": {
+        "bruises": {
+          "AP50": {
+            "delta_pp": -43.17279047634195,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -51.651376048020545,
+              -34.513470261682855
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -30.76705697642944,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -36.15319365650656,
+              -24.9476278667372
+            ]
+          }
+        },
+        "pressure_wounds": {
+          "AP50": {
+            "delta_pp": -12.16627560907882,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -17.412483364845734,
+              -6.956625518467909
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -9.7215256382709,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -13.19642285488917,
+              -6.4043079108344765
+            ]
+          }
+        },
+        "laceration": {
+          "AP50": {
+            "delta_pp": -39.02625946681123,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -55.86431830699591,
+              -19.99045444546215
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -21.590803196554965,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -31.374655508374143,
+              -10.453386677075311
+            ]
+          }
+        }
+      },
+      "without_gamma": {
+        "bruises": {
+          "AP50": {
+            "delta_pp": -1.8628309978934388,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -4.093682334588112,
+              -0.351546253574424
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -0.8528877201749718,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -1.9570759955018893,
+              0.06565101363638078
+            ]
+          }
+        },
+        "pressure_wounds": {
+          "AP50": {
+            "delta_pp": 0.28672457203959834,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -0.4090311890176347,
+              0.9359668408647954
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": 0.11542178826157712,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -0.39796317839290535,
+              0.7685342141492751
+            ]
+          }
+        },
+        "laceration": {
+          "AP50": {
+            "delta_pp": 1.606930306326515,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -1.8390276297687478,
+              5.05114097298861
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": 0.061408032131093915,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -3.3105315300732405,
+              3.368317366885667
+            ]
+          }
+        }
+      },
+      "without_tone_slopes": {
+        "bruises": {
+          "AP50": {
+            "delta_pp": -0.42060622312429796,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -0.9103391144443856,
+              0.08339238932179074
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -0.14348712220299542,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -0.7961041984963646,
+              0.5269577269149355
+            ]
+          }
+        },
+        "pressure_wounds": {
+          "AP50": {
+            "delta_pp": -0.019990921158274944,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -0.9754140747885711,
+              0.9926785941012695
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": 0.013686719013961124,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -0.6528506141396395,
+              0.5651227391500483
+            ]
+          }
+        },
+        "laceration": {
+          "AP50": {
+            "delta_pp": -1.7138836736748098,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -4.752789456650163,
+              1.554070099368708
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -1.9657453753429366,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -4.014372590829405,
+              0.44719985182231003
+            ]
+          }
+        }
+      },
+      "without_contrast": {
+        "bruises": {
+          "AP50": {
+            "delta_pp": 0.2162558734641995,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -1.2179791033763225,
+              2.072085927446167
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -0.25406186701475986,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -1.2595104598330085,
+              0.762951748628949
+            ]
+          }
+        },
+        "pressure_wounds": {
+          "AP50": {
+            "delta_pp": 0.26209118061161774,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -1.6308861804688046,
+              1.8104664872603193
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -0.5732180505216844,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -1.8392461558439723,
+              0.4680296537256587
+            ]
+          }
+        },
+        "laceration": {
+          "AP50": {
+            "delta_pp": -1.8951139974324627,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -9.330046667949084,
+              4.595792153166764
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -5.168533920291371,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -9.627364135718304,
+              -0.2118787704615912
+            ]
+          }
+        }
+      },
+      "without_sharpen": {
+        "bruises": {
+          "AP50": {
+            "delta_pp": 0.29588331916723387,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -0.7306988031458067,
+              1.7068746547213227
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": 0.9215336725172274,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -0.35822596037392124,
+              2.236345558519446
+            ]
+          }
+        },
+        "pressure_wounds": {
+          "AP50": {
+            "delta_pp": 1.0904091826342999,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -0.8565361995711475,
+              2.7148045239733327
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": -0.3455733153173879,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -1.6904426298938724,
+              0.8963343791586098
+            ]
+          }
+        },
+        "laceration": {
+          "AP50": {
+            "delta_pp": 8.888679345827278,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              0.31248533366893316,
+              18.324881907587468
+            ]
+          },
+          "AP50_95": {
+            "delta_pp": 5.056535731737771,
+            "paired_image_bootstrap_95_percentile_interval_pp": [
+              -1.0964824934277337,
+              13.056499408884507
+            ]
+          }
+        }
+      }
+    }
+  },
+  "source_report": "/home/sagemaker-user/cs230-baseline/model2-filter-ablation-results.json",
+  "transfer_note": "Numeric results extracted through Jupyter editor as compact arrays and expanded locally; precision/recall recomputed from exact TP/FP/FN. Per-variant native prediction files and full bootstrap diagnostics remain on AWS persistent storage."
+}

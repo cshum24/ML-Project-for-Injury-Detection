@@ -1,0 +1,101 @@
+{
+  "comparison": "Model 2 versus corrected baseline",
+  "source_location": "/home/sagemaker-user/cs230-baseline",
+  "source_evidence_file": "model-comparison-evidence.json",
+  "evaluation": "Final validation of each best.pt checkpoint, not epoch-log metrics",
+  "validation_images": 1130,
+  "images_with_target_annotations": 241,
+  "test_evaluated": false,
+  "metric_scale": "AP, precision, and recall are fractions; multiply by 100 for percent",
+  "matched_settings": {
+    "dataset": "corrected_v2",
+    "dataset_checksums_sha256": "2eef0a472fc8ae679b5eb382e01a3afd739d93fb5ecb080a04424863cabbca83",
+    "initial_weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "seed": 42,
+    "epochs_max": 100,
+    "patience": 20,
+    "imgsz": 640,
+    "batch": 8,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "torch": "2.12.0",
+    "ultralytics": "8.4.208",
+    "args_differences_only": ["data YAML filename", "name", "save_dir"]
+  },
+  "sources": {
+    "runs/baseline_corrected_v2/ten_class_metrics.json": "377f412b90e44f8c7696d420f997f438a7b9ef6f5769aa755eb5bc15ba00c828",
+    "runs/baseline_corrected_v2/three_class_metrics.json": "ae165e3b409882f8c2ff47bf5b3b4e79bf7476ef516866cd159f03b462b04263",
+    "runs/model2/target_validation/metrics.json": "6aa1388bc3b7db524fe093cf4efdfb3c54f10ab1c2cf03f19fa4fd91efa16b5d"
+  },
+  "baseline": {
+    "run": "baseline_corrected_v2",
+    "epochs": 100,
+    "best_epoch": 89,
+    "training_hours": 1.205,
+    "ten_class": {
+      "precision": 0.6400826722927637,
+      "recall": 0.5657270918584782,
+      "mAP50": 0.5898742811260551,
+      "mAP50_95": 0.3591892547665701
+    },
+    "three_target_relabel_only": {
+      "mAP50": 0.8012364563896021,
+      "mAP50_95": 0.4774833999789289
+    },
+    "three_target_merged_nms": {
+      "mAP50": 0.8031438553216151,
+      "mAP50_95": 0.4776734072505579,
+      "abrasions": {"instances": 82, "AP50": 0.7548418447498209, "AP50_95": 0.4824232833638743, "TP_at_025": 60, "FP_at_025": 21, "FN_at_025": 22},
+      "bruises": {"instances": 130, "AP50": 0.895111735378584, "AP50_95": 0.49702933696357726, "TP_at_025": 108, "FP_at_025": 19, "FN_at_025": 22},
+      "cuts_lacerations": {"instances": 82, "AP50": 0.7594779858364402, "AP50_95": 0.45356760142422214, "TP_at_025": 57, "FP_at_025": 37, "FN_at_025": 25}
+    },
+    "ten_class_AP": {
+      "abrasions": {"AP50": 0.75484, "AP50_95": 0.48169},
+      "bruises": {"AP50": 0.89511, "AP50_95": 0.49703},
+      "burns": {"AP50": 0.27384, "AP50_95": 0.11875},
+      "cuts": {"AP50": 0.74701, "AP50_95": 0.45651},
+      "diabetic_wounds": {"AP50": 0.58018, "AP50_95": 0.37429},
+      "laceration": {"AP50": 0.44953, "AP50_95": 0.25125},
+      "normal": {"AP50": 0.70466, "AP50_95": 0.51893},
+      "pressure_wounds": {"AP50": 0.54285, "AP50_95": 0.35918},
+      "ulcer_wounds": {"AP50": 0.46076, "AP50_95": 0.27426},
+      "venous_wounds": {"AP50": 0.48997, "AP50_95": 0.25999}
+    }
+  },
+  "model2": {
+    "run": "model2",
+    "epochs": 90,
+    "best_epoch": 70,
+    "training_hours": 1.449,
+    "ten_class": {
+      "precision": 0.6591109022659523,
+      "recall": 0.5673499635311741,
+      "mAP50": 0.5942523429679973,
+      "mAP50_95": 0.3593836044247772
+    },
+    "three_target_relabel_only": {
+      "mAP50": 0.794593136174823,
+      "mAP50_95": 0.4786073895310842
+    },
+    "three_target_merged_nms": {
+      "mAP50": 0.7954115206841051,
+      "mAP50_95": 0.47891820137607055,
+      "abrasions": {"instances": 82, "AP50": 0.7543170152802654, "AP50_95": 0.48348539003403984, "TP_at_025": 58, "FP_at_025": 20, "FN_at_025": 24},
+      "bruises": {"instances": 130, "AP50": 0.862465993809972, "AP50_95": 0.4938095677671299, "TP_at_025": 109, "FP_at_025": 22, "FN_at_025": 21},
+      "cuts_lacerations": {"instances": 82, "AP50": 0.7694515529620781, "AP50_95": 0.45945964632704206, "TP_at_025": 64, "FP_at_025": 43, "FN_at_025": 18}
+    },
+    "ten_class_AP": {
+      "abrasions": {"AP50": 0.75432, "AP50_95": 0.48349},
+      "bruises": {"AP50": 0.86247, "AP50_95": 0.49381},
+      "burns": {"AP50": 0.29962, "AP50_95": 0.13736},
+      "cuts": {"AP50": 0.747, "AP50_95": 0.47564},
+      "diabetic_wounds": {"AP50": 0.59281, "AP50_95": 0.37098},
+      "laceration": {"AP50": 0.55002, "AP50_95": 0.28375},
+      "normal": {"AP50": 0.68223, "AP50_95": 0.51888},
+      "pressure_wounds": {"AP50": 0.47678, "AP50_95": 0.30274},
+      "ulcer_wounds": {"AP50": 0.44295, "AP50_95": 0.25539},
+      "venous_wounds": {"AP50": 0.53433, "AP50_95": 0.2718}
+    }
+  },
+  "interpretation": "Near tie in aggregate mAP50-95 for one matched seed. Model 2 improves merged cuts/lacerations but reduces bruise AP50 and requires more training time. No demonstrated robust overall improvement; test remains unevaluated."
+}

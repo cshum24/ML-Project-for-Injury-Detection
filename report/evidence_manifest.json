@@ -1,0 +1,20 @@
+{
+  "path_base": "repository root",
+  "files": {
+    "configs/train.yaml": "9f811f9f5648792bcfa55cef4fbbfdf0ce7a670ecb4b24ac5b17e788b3663b3d",
+    "dataset/FINALIZED.json": "a91503b29b9a2ff17e5d60663ad2f831a57d7977a95fc1fa2c92076ae585c8ae",
+    "dataset/checksums.json": "2eef0a472fc8ae679b5eb382e01a3afd739d93fb5ecb080a04424863cabbca83",
+    "dataset/corrections.json": "3123258a95e8e211a1b83c053286b8bf0c1f58b633eb0c122073bdf31a6ae0a4",
+    "dataset/data.yaml": "caa673776267e964607b135129f60130dde767e326da7ea046d75985f576b195",
+    "dataset/manifest.json": "e7d031fbc20d5fe7ed27b4fbecb277e446c2523f8ae6c3669a6b5b67450aa78e",
+    "models/__init__.py": "ddfe9aa354c1a12baa3cb5cf2a7d5bcef27fd33357a03fc8ef6605417d5ef84e",
+    "models/adaptive_yolo.py": "69141bc889a38fb371acf8c2e9832da0959543382d93000fa3b51746509582d1",
+    "models/gated_yolo.py": "c8f433d78affbc50e4b76acfea18272768f9f3be924c6cc3de166bf6aacaaf5d",
+    "results/checkpoints.json": "2a6b342c579f7b9ef6f4d4f82fdaf073175429494feb53c30c789d8672b01830",
+    "results/model2_filter_ablation.json": "5dfbd5a9d90d637873d679d7fa8f527846768f69db8968584c25f7e02670a897",
+    "results/model2_filter_inspection.json": "4bdbb25ac69e5b16b2163adf903b44653828671ca78f2db1a4247c25500ea282",
+    "results/model2_validation.json": "6fd8886f429d59b733eb0a3ee90286a69cbebe9f6c90a324c1905b0fb1e56337",
+    "results/test.json": "9d8158ef3d832998dc354a9523c028ad61a843109748959ee93133bb324b0706",
+    "results/validation.json": "e29e7a15a8e668cda8e5646fa405be69e1ea3567eff8cd0afe33d4d7049a0a34"
+  }
+}

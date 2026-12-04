@@ -1,0 +1,31 @@
+{
+  "final_model": "Model 3 original architecture + YOLO11n, lr0=0.0005",
+  "final_model_checkpoint": "runs/model3_original_lr0005_100/weights/best.pt",
+  "validation_selected_epoch": 83,
+  "comparison_checkpoints": {
+    "model1": [
+      "runs/baseline_corrected_v2/weights/best.pt",
+      89
+    ],
+    "model2": [
+      "runs/model2/weights/best.pt",
+      70
+    ],
+    "model3": [
+      "runs/model3_original_lr0005_100/weights/best.pt",
+      83
+    ]
+  },
+  "selection_basis": "User approved final selection before test-set evaluation",
+  "test_inference_settings": {
+    "imgsz": 640,
+    "batch": 8,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "augment": false,
+    "half": false
+  },
+  "box_diagnostic_confidence": 0.25,
+  "no_test_tuning": true
+}

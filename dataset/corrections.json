@@ -1,0 +1,698 @@
+{
+  "dataset": "data/corrected_v2",
+  "original_dataset_unchanged": true,
+  "evaluation_splits_byte_identical": true,
+  "class_mapping": "All original ten classes retained. Three-category scoring is a separate evaluation mapping.",
+  "changes": [
+    {
+      "id": "L040",
+      "group": 3404,
+      "reason": "add using horizontally reflected L009",
+      "original_rows": [
+        [
+          5.0,
+          0.21275,
+          0.6039375,
+          0.36685937,
+          0.44510937
+        ]
+      ],
+      "rows": [
+        [
+          5.0,
+          0.21275,
+          0.6039375,
+          0.36685937,
+          0.44510937
+        ],
+        [
+          5.0,
+          0.8170625,
+          0.54101562,
+          0.30339062,
+          0.36067187
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/04488_mirrored_laseration-31-_jpg.rf.e88b9e5a83505e4810ff73987aa6796e.jpg",
+      "label": "data/corrected_v1/train/labels/04488_mirrored_laseration-31-_jpg.rf.e88b9e5a83505e4810ff73987aa6796e.txt",
+      "review_required": false
+    },
+    {
+      "id": "L071",
+      "group": 3413,
+      "reason": "replace using horizontally reflected L016",
+      "original_rows": [
+        [
+          5.0,
+          0.53178125,
+          0.545125,
+          0.87601562,
+          0.61264062
+        ]
+      ],
+      "rows": [
+        [
+          5.0,
+          0.65364062,
+          0.61003125,
+          0.5546875,
+          0.55598437
+        ],
+        [
+          5.0,
+          0.21679687999999997,
+          0.50910937,
+          0.21484375,
+          0.43489062
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/06025_mirrored_laseration-45-_jpg.rf.9638f144daea85083249f26c5185a48d.jpg",
+      "label": "data/corrected_v1/train/labels/06025_mirrored_laseration-45-_jpg.rf.9638f144daea85083249f26c5185a48d.txt",
+      "review_required": false
+    },
+    {
+      "id": "L055",
+      "group": 3424,
+      "reason": "add using horizontally reflected L025",
+      "original_rows": [
+        [
+          5.0,
+          0.5105,
+          0.44064063,
+          0.82175,
+          0.37240625
+        ]
+      ],
+      "rows": [
+        [
+          5.0,
+          0.5105,
+          0.44064063,
+          0.82175,
+          0.37240625
+        ],
+        [
+          5.0,
+          0.83398438,
+          0.61589063,
+          0.23307812,
+          0.21614062
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/04504_mirrored_laseration-56-_jpg.rf.bda8f2e90abb73450df9f1d35302ea7c.jpg",
+      "label": "data/corrected_v1/train/labels/04504_mirrored_laseration-56-_jpg.rf.bda8f2e90abb73450df9f1d35302ea7c.txt",
+      "review_required": false
+    },
+    {
+      "id": "L043",
+      "group": 3407,
+      "reason": "replace using horizontally reflected L011",
+      "original_rows": [
+        [
+          5.0,
+          0.33246875,
+          0.57648437,
+          0.39148437,
+          0.62153125
+        ]
+      ],
+      "rows": [
+        [
+          5.0,
+          0.45573438,
+          0.45507812,
+          0.69792188,
+          0.88410937
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/04491_mirrored_laseration-36-_jpg.rf.dbbf9ad5cfd67906c1f8bbf442bc0745.jpg",
+      "label": "data/corrected_v1/train/labels/04491_mirrored_laseration-36-_jpg.rf.dbbf9ad5cfd67906c1f8bbf442bc0745.txt",
+      "review_required": false
+    },
+    {
+      "id": "L052",
+      "group": 3421,
+      "reason": "replace using horizontally reflected L023",
+      "original_rows": [
+        [
+          5.0,
+          0.50673437,
+          0.37271875,
+          0.55640625,
+          0.43189063
+        ]
+      ],
+      "rows": [
+        [
+          5.0,
+          0.49348437,
+          0.53385938,
+          0.52864062,
+          0.79167188
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/04500_mirrored_laseration-52-_jpg.rf.fd76b60fa2457409e9cdea90cb2d0191.jpg",
+      "label": "data/corrected_v1/train/labels/04500_mirrored_laseration-52-_jpg.rf.fd76b60fa2457409e9cdea90cb2d0191.txt",
+      "review_required": false
+    },
+    {
+      "id": "L034",
+      "group": 3398,
+      "reason": "replace using horizontally reflected L006",
+      "original_rows": [
+        [
+          5.0,
+          0.53475,
+          0.44745313,
+          0.339,
+          0.3118125
+        ]
+      ],
+      "rows": [
+        [
+          5.0,
+          0.54492188,
+          0.43164062,
+          0.35285937,
+          0.36067187
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/04479_mirrored_laseration-2-_jpg.rf.6147e55da5c23a6b080ead8437ca2fd9.jpg",
+      "label": "data/corrected_v1/train/labels/04479_mirrored_laseration-2-_jpg.rf.6147e55da5c23a6b080ead8437ca2fd9.txt",
+      "review_required": false
+    },
+    {
+      "id": "L030",
+      "group": 3433,
+      "reason": "replace using horizontally reflected L058",
+      "original_rows": [
+        [
+          5.0,
+          0.49739062,
+          0.578125,
+          0.27864062,
+          0.60417188
+        ]
+      ],
+      "rows": [
+        [
+          5.0,
+          0.46326563,
+          0.54148438,
+          0.40546875,
+          0.66395312
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/03433_laseration-9-_jpg.rf.18ce43155cd87b240974ce59d15c7e15.jpg",
+      "label": "data/corrected_v1/train/labels/03433_laseration-9-_jpg.rf.18ce43155cd87b240974ce59d15c7e15.txt",
+      "review_required": false
+    },
+    {
+      "id": "L039",
+      "group": 4487,
+      "reason": "replace using horizontally reflected L063",
+      "original_rows": [
+        [
+          5.0,
+          0.44928125,
+          0.6566875,
+          0.457125,
+          0.3865625
+        ]
+      ],
+      "rows": [
+        [
+          5.0,
+          0.49675,
+          0.63932813,
+          0.30339063,
+          0.3125
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/04487_mirrored_laseration-30-_jpg.rf.da84583797a307cb96b486fa55cb9473.jpg",
+      "label": "data/corrected_v1/train/labels/04487_mirrored_laseration-30-_jpg.rf.da84583797a307cb96b486fa55cb9473.txt",
+      "review_required": false
+    },
+    {
+      "id": "L062",
+      "group": 5735,
+      "reason": "replace using horizontally reflected L069",
+      "original_rows": [
+        [
+          5.0,
+          0.50390625,
+          0.46159375,
+          0.4921875,
+          0.24870313
+        ]
+      ],
+      "rows": [
+        [
+          5.0,
+          0.49764063000000003,
+          0.45279688,
+          0.58279688,
+          0.26001562
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/05735_laseration-28-_jpg.rf.b2439e8defa7a50bf30111631101dee6.jpg",
+      "label": "data/corrected_v1/train/labels/05735_laseration-28-_jpg.rf.b2439e8defa7a50bf30111631101dee6.txt",
+      "review_required": false
+    },
+    {
+      "id": "L013",
+      "group": 3410,
+      "reason": "crop below y=410 to remove class text; separate two wounds",
+      "original_rows": [
+        [
+          5.0,
+          0.49284375,
+          0.37239063,
+          0.54557813,
+          0.33073437
+        ]
+      ],
+      "rows": [
+        [
+          5,
+          0.37578125,
+          0.37317073170731707,
+          0.2671875,
+          0.1951219512195122
+        ],
+        [
+          5,
+          0.4703125,
+          0.65,
+          0.525,
+          0.35853658536585364
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/03410_laseration-40-_jpg.rf.4eb0a8053d222c2fa22aca17f1565256.jpg",
+      "label": "data/corrected_v1/train/labels/03410_laseration-40-_jpg.rf.4eb0a8053d222c2fa22aca17f1565256.txt",
+      "review_required": false,
+      "crop_xyxy": [
+        0,
+        0,
+        640,
+        410
+      ]
+    },
+    {
+      "id": "L045",
+      "group": 3410,
+      "reason": "crop below y=410 to remove class text; separate two wounds",
+      "original_rows": [
+        [
+          5.0,
+          0.52579687,
+          0.38785938,
+          0.53592188,
+          0.39576562
+        ]
+      ],
+      "rows": [
+        [
+          5,
+          0.62421875,
+          0.37317073170731707,
+          0.2671875,
+          0.1951219512195122
+        ],
+        [
+          5,
+          0.5296875,
+          0.65,
+          0.525,
+          0.35853658536585364
+        ]
+      ],
+      "image": "data/corrected_v1/train/images/04493_mirrored_laseration-40-_jpg.rf.2e35dce46be794ccb5603943923bc953.jpg",
+      "label": "data/corrected_v1/train/labels/04493_mirrored_laseration-40-_jpg.rf.2e35dce46be794ccb5603943923bc953.txt",
+      "review_required": false,
+      "crop_xyxy": [
+        0,
+        0,
+        640,
+        410
+      ]
+    },
+    {
+      "id": "L024_panel1",
+      "group": 3422,
+      "reason": "Revised region proposals: four distinguishable wound clusters; tiny individual marks unresolved.",
+      "crop_xyxy": [
+        12,
+        22,
+        356,
+        570
+      ],
+      "rows": [
+        [
+          5,
+          0.29651162790697677,
+          0.3239051094890511,
+          0.28488372093023256,
+          0.25364963503649635
+        ],
+        [
+          5,
+          0.4563953488372093,
+          0.2655109489051095,
+          0.2558139534883721,
+          0.17335766423357665
+        ],
+        [
+          5,
+          0.35174418604651164,
+          0.4744525547445255,
+          0.5290697674418605,
+          0.20072992700729927
+        ],
+        [
+          5,
+          0.563953488372093,
+          0.708029197080292,
+          0.6511627906976745,
+          0.29927007299270075
+        ]
+      ],
+      "image": "reports/laceration_audit/applied/panel_review/L024_panel1.jpg",
+      "label": "reports/laceration_audit/applied/panel_review/L024_panel1.txt",
+      "review_required": false,
+      "split": "train",
+      "previous_proposals": [
+        {
+          "rows": [
+            [
+              5,
+              0.3386627906976744,
+              0.35036496350364965,
+              0.4738372093023256,
+              0.3248175182481752
+            ],
+            [
+              5,
+              0.46511627906976744,
+              0.5903284671532847,
+              0.7558139534883721,
+              0.4215328467153285
+            ]
+          ],
+          "reason": "approved panel crop; proposed boxes require review of individual wound boundaries"
+        }
+      ],
+      "revision_date": "2026-11-19",
+      "proposal_xyxy_crop_pixels": [
+        [
+          53,
+          108,
+          151,
+          247
+        ],
+        [
+          113,
+          98,
+          201,
+          193
+        ],
+        [
+          30,
+          205,
+          212,
+          315
+        ],
+        [
+          82,
+          306,
+          306,
+          470
+        ]
+      ],
+      "dataset_image": "data/corrected_v1/train/images/L024_panel1.jpg",
+      "dataset_label": "data/corrected_v1/train/labels/L024_panel1.txt",
+      "status": "approved_and_applied",
+      "user_confirmation": "yes approve all four crops and finalize the corrected dataset",
+      "approval_date": "2026-11-19"
+    },
+    {
+      "id": "L024_panel2",
+      "group": 3422,
+      "reason": "Tightened to visible open hand wound, excluding most fingers and surrounding blood.",
+      "crop_xyxy": [
+        360,
+        106,
+        638,
+        638
+      ],
+      "rows": [
+        [
+          5,
+          0.2841726618705036,
+          0.6983082706766918,
+          0.38848920863309355,
+          0.36278195488721804
+        ]
+      ],
+      "image": "reports/laceration_audit/applied/panel_review/L024_panel2.jpg",
+      "label": "reports/laceration_audit/applied/panel_review/L024_panel2.txt",
+      "review_required": false,
+      "split": "train",
+      "previous_proposals": [
+        {
+          "rows": [
+            [
+              5,
+              0.4712230215827338,
+              0.47368421052631576,
+              0.7194244604316546,
+              0.7894736842105263
+            ]
+          ],
+          "reason": "approved panel crop; proposed boxes require review of individual wound boundaries"
+        }
+      ],
+      "revision_date": "2026-11-19",
+      "proposal_xyxy_crop_pixels": [
+        [
+          25,
+          275,
+          133,
+          468
+        ]
+      ],
+      "dataset_image": "data/corrected_v1/train/images/L024_panel2.jpg",
+      "dataset_label": "data/corrected_v1/train/labels/L024_panel2.txt",
+      "status": "approved_and_applied",
+      "user_confirmation": "yes approve all four crops and finalize the corrected dataset",
+      "approval_date": "2026-11-19"
+    },
+    {
+      "id": "L053_panel1",
+      "group": 3422,
+      "reason": "Revised region proposals: four distinguishable wound clusters; tiny individual marks unresolved.",
+      "crop_xyxy": [
+        284,
+        22,
+        628,
+        570
+      ],
+      "rows": [
+        [
+          5,
+          0.7034883720930233,
+          0.3239051094890511,
+          0.28488372093023256,
+          0.25364963503649635
+        ],
+        [
+          5,
+          0.5436046511627907,
+          0.2655109489051095,
+          0.2558139534883721,
+          0.17335766423357665
+        ],
+        [
+          5,
+          0.6482558139534884,
+          0.4744525547445255,
+          0.5290697674418605,
+          0.20072992700729927
+        ],
+        [
+          5,
+          0.436046511627907,
+          0.708029197080292,
+          0.6511627906976745,
+          0.29927007299270075
+        ]
+      ],
+      "image": "reports/laceration_audit/applied/panel_review/L053_panel1.jpg",
+      "label": "reports/laceration_audit/applied/panel_review/L053_panel1.txt",
+      "review_required": false,
+      "split": "train",
+      "previous_proposals": [
+        {
+          "rows": [
+            [
+              5,
+              0.6613372093023255,
+              0.35036496350364965,
+              0.4738372093023256,
+              0.3248175182481752
+            ],
+            [
+              5,
+              0.5348837209302325,
+              0.5903284671532847,
+              0.7558139534883721,
+              0.4215328467153285
+            ]
+          ],
+          "reason": "approved panel crop; proposed boxes require review of individual wound boundaries"
+        }
+      ],
+      "revision_date": "2026-11-19",
+      "proposal_xyxy_crop_pixels": [
+        [
+          193,
+          108,
+          291,
+          247
+        ],
+        [
+          143,
+          98,
+          231,
+          193
+        ],
+        [
+          132,
+          205,
+          314,
+          315
+        ],
+        [
+          38,
+          306,
+          262,
+          470
+        ]
+      ],
+      "dataset_image": "data/corrected_v1/train/images/L053_panel1.jpg",
+      "dataset_label": "data/corrected_v1/train/labels/L053_panel1.txt",
+      "status": "approved_and_applied",
+      "user_confirmation": "yes approve all four crops and finalize the corrected dataset",
+      "approval_date": "2026-11-19"
+    },
+    {
+      "id": "L053_panel2",
+      "group": 3422,
+      "reason": "Tightened to visible open hand wound, excluding most fingers and surrounding blood.",
+      "crop_xyxy": [
+        2,
+        106,
+        280,
+        638
+      ],
+      "rows": [
+        [
+          5,
+          0.7158273381294964,
+          0.6983082706766918,
+          0.38848920863309355,
+          0.36278195488721804
+        ]
+      ],
+      "image": "reports/laceration_audit/applied/panel_review/L053_panel2.jpg",
+      "label": "reports/laceration_audit/applied/panel_review/L053_panel2.txt",
+      "review_required": false,
+      "split": "train",
+      "previous_proposals": [
+        {
+          "rows": [
+            [
+              5,
+              0.5287769784172662,
+              0.47368421052631576,
+              0.7194244604316546,
+              0.7894736842105263
+            ]
+          ],
+          "reason": "approved panel crop; proposed boxes require review of individual wound boundaries"
+        }
+      ],
+      "revision_date": "2026-11-19",
+      "proposal_xyxy_crop_pixels": [
+        [
+          145,
+          275,
+          253,
+          468
+        ]
+      ],
+      "dataset_image": "data/corrected_v1/train/images/L053_panel2.jpg",
+      "dataset_label": "data/corrected_v1/train/labels/L053_panel2.txt",
+      "status": "approved_and_applied",
+      "user_confirmation": "yes approve all four crops and finalize the corrected dataset",
+      "approval_date": "2026-11-19"
+    },
+    {
+      "id": "L067",
+      "reference": "L003",
+      "rows": [
+        [
+          5,
+          0.55534375,
+          0.43879687,
+          0.71484375,
+          0.5078125
+        ]
+      ],
+      "reason": "Approved reference reflected horizontally in linked AWS chat",
+      "group": 3393,
+      "review_required": false
+    },
+    {
+      "id": "L033",
+      "reference": "L004",
+      "rows": [
+        [
+          5,
+          0.52278125,
+          0.4108125,
+          0.92839063,
+          0.69660937
+        ]
+      ],
+      "reason": "Approved reference reflected horizontally in linked AWS chat",
+      "group": 3395,
+      "review_required": false
+    },
+    {
+      "id": "L005",
+      "reference": "L077",
+      "rows": [
+        [
+          5,
+          0.52282813,
+          0.49590625,
+          0.5480625,
+          0.43215625
+        ]
+      ],
+      "reason": "Approved reference reflected horizontally in linked AWS chat",
+      "group": 3397,
+      "review_required": false
+    }
+  ],
+  "kept_unchanged": [
+    "L027",
+    "L056"
+  ],
+  "pending": "16 medium-priority groups remain unresolved and unchanged.",
+  "status": "finalized",
+  "finalized_date": "2026-11-19",
+  "supersedes": "data/corrected_v1",
+  "revision_note": "Added three previously approved corrections omitted from v1."
+}
