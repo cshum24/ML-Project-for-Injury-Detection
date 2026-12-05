@@ -80,17 +80,14 @@ the validation and filter-analysis evidence used in the report; they are not tes
 
 ## Report and cleanup
 
-Run `sh report/build.sh` with a LaTeX installation providing `pdflatex` and `bibtex`.
-The included vector figures let the report rebuild without downloading data or running
-inference. `report/evidence_manifest.json` hashes the accompanying evidence files;
-`report/make_model3_figure.py` regenerates the Model 3 diagram.
+Report source files are kept locally and are not included in the repository.
+The final report PDF will be uploaded separately.
 
 Unpublished experimental variants, cloud launch/shutdown scripts, intermediate reports,
 and galleries were moved to the local ignored folder
 `.local-archive/2026-12-04-repo-cleanup/`. Its inventory records the cleanup. Previously
 committed files remain recoverable in Git history. The archive is not part of a GitHub clone.
-The active repository retains the final models, data provenance, useful tests, evidence,
-and report. Data, weights, prediction caches, and logs remain in their existing local/cloud
+The active repository retains the final models, data provenance, useful tests, and evidence. Data, weights, prediction caches, and logs remain in their existing local/cloud
 locations rather than being deleted.
 
 The portable commands do not provision or stop AWS. Account-specific orchestration is kept

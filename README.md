@@ -17,7 +17,6 @@ Model 3 improves mAP50 by 2.78 percentage points over Model 1, but mAP50–95 by
 0.15 points, while recall decreases by 2.25 points. This is a metric-dependent improvement,
 not evidence of a uniform or statistically established advantage. One seed was used per model.
 
-- [Final report](report/final_report.pdf) · [Editable LaTeX](report/final_report.tex)
 - [Test metrics for all ten classes](results/test.json) · [Frozen checkpoint selection](results/checkpoints.json)
 - [Architecture](docs/architecture.md) · [Reproduction and data](docs/reproduction.md)
 
@@ -32,8 +31,6 @@ All three use the same YOLO11n detector architecture and standard detection loss
    five filter gates, and a global blend with the original image → YOLO11n.
    Gates are image-wide scalars, not spatial masks. No LayerNorm, ASFF, or YOLO11s is used.
 
-![Final Model 3 architecture](report/figures/model3_architecture.png)
-
 ## Repository layout
 
 | Path | Contents |
@@ -47,7 +44,6 @@ All three use the same YOLO11n detector architecture and standard detection loss
 | `configs/` | Shared training settings |
 | `dataset/` | Frozen release metadata, class names, and file checksums; no image data |
 | `results/` | Final test results and evidence supporting the report |
-| `report/` | PDF, editable source, and ready-to-use figures |
 | `tests/` | Model, normalization, dataset, and entry-point checks |
 
 Data, pretrained/trained weights, prediction caches, credentials, logs, and temporary files
@@ -113,13 +109,7 @@ workflow before launching a new cloud job; closing a browser does not stop compu
 
 ## Report
 
-```bash
-sh report/build.sh
-```
-
-The report uses five main-content pages plus references and appendices. Its final results
-focus on precision, recall, mAP50, and mAP50–95. Included vector figures allow rebuilding
-without downloading the image dataset. The provided source does not run training or evaluation.
+The final report PDF will be uploaded separately.
 
 ## Credits
 

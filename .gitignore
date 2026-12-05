@@ -22,3 +22,7 @@ README.html
 *.synctex.gz
 /.pytest_cache/
 /.cache/
+
+# Keep working report sources local; allow the final PDF to be uploaded later.
+/report/*
+!/report/final_report.pdf
