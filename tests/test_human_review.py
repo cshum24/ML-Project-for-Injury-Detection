@@ -2,7 +2,7 @@ import copy
 import hashlib
 import json
 import unittest
-from scripts.prepare_dataset import human_selections
+from build_dataset import human_selections
 
 class HumanReviewTests(unittest.TestCase):
     def setUp(self):

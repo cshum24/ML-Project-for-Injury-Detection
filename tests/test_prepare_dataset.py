@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 import unittest
-from scripts.prepare_dataset import labels, source_key
+from build_dataset import labels, source_key
 
 
 class PreparationTests(unittest.TestCase):

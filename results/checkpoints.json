@@ -26,6 +26,5 @@
     "augment": false,
     "half": false
   },
-  "box_diagnostic_confidence": 0.25,
   "no_test_tuning": true
 }

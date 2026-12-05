@@ -18,6 +18,7 @@ Model 3 improves mAP50 by 2.78 percentage points over Model 1, but mAP50–95 by
 not evidence of a uniform or statistically established advantage. One seed was used per model.
 
 - [Test metrics for all ten classes](results/test.json) · [Frozen checkpoint selection](results/checkpoints.json)
+- [Three-group test results](results/test_three_groups.json) (abrasions, bruises, merged cuts/lacerations)
 - [Architecture](docs/architecture.md) · [Reproduction and data](docs/reproduction.md)
 
 ## Models
@@ -33,15 +34,23 @@ All three use the same YOLO11n detector architecture and standard detection loss
 
 ## Repository layout
 
+The layout follows the [CS230 PyTorch vision example](https://github.com/cs230-stanford/cs230-code-examples/tree/master/pytorch/vision):
+root training, evaluation, dataset-building, and utility modules, with shared parameters
+under `experiments/`. Run commands from the repository root. `models/` keeps its plural
+name because saved checkpoints reference `models.adaptive_yolo` and `models.gated_yolo`.
+Ultralytics provides the detection data loader and training loop; `models/data_loader.py`
+verifies the frozen release and prepares its dataset configuration. Historical run artifacts
+remain under ignored `runs/`; `dataset/` and `results/` contain versioned evidence.
+
 | Path | Contents |
 |---|---|
 | `models/` | Model 2 and Model 3 implementations; Model 1 comes from Ultralytics |
-| `scripts/train.py` | One training entry point for all three models |
-| `scripts/evaluate.py` | Consistent validation/test evaluation with saved predictions |
-| `scripts/dataset.py` | Frozen dataset verification and test-isolated training YAML |
-| `scripts/model3/` | Gate logging and localization diagnostics used by the final run |
-| `scripts/prepare_dataset.py` | Original cleaning tools, with review evidence under `reports/` |
-| `configs/` | Shared training settings |
+| `train.py` | One training entry point for all three models |
+| `evaluate.py` | Consistent validation/test evaluation with saved predictions |
+| `models/data_loader.py` | Frozen dataset verification and test-isolated training YAML |
+| `utils.py` | JSON output and native-coordinate prediction capture |
+| `build_dataset.py` | Original cleaning tools, with review evidence under `reports/` |
+| `experiments/base_model/params.json` | Shared training settings |
 | `dataset/` | Frozen release metadata, class names, and file checksums; no image data |
 | `results/` | Final test results and evidence supporting the report |
 | `tests/` | Model, normalization, dataset, and entry-point checks |
@@ -61,7 +70,7 @@ The former macOS-specific PyTorch pins have been removed from the shared require
 python -m venv .venv
 source .venv/bin/activate
 # Install the appropriate PyTorch + torchvision build, then:
-python -m pip install -r requirements/train.txt
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
@@ -72,10 +81,10 @@ The raw export alone is not the corrected release. Full artifact requirements an
 are in [reproduction notes](docs/reproduction.md).
 
 ```bash
-python -m scripts.dataset --data data/corrected_v2
-python -m scripts.train --model 1 --output runs/model1_new --device 0
-python -m scripts.train --model 2 --output runs/model2_new --device 0
-python -m scripts.train --model 3 --output runs/model3_new --device 0
+python -m models.data_loader --data data/corrected_v2
+python train.py --model 1 --output runs/model1_new --device 0
+python train.py --model 2 --output runs/model2_new --device 0
+python train.py --model 3 --output runs/model3_new --device 0
 ```
 
 Every command starts a **fresh** experiment and refuses an existing output directory.
@@ -91,7 +100,7 @@ Validation is the default. Test evaluation must be explicitly requested with `--
 The commands below show the original artifact paths; supply your downloaded paths as needed.
 
 ```bash
-python -m scripts.evaluate --split test --device 0 --output runs/test_reproduction \
+python evaluate.py --split test --device 0 --output runs/test_reproduction \
   --model1 runs/baseline_corrected_v2/weights/best.pt \
   --model2 runs/model2/weights/best.pt \
   --model3 runs/model3_original_lr0005_100/weights/best.pt
@@ -99,7 +108,7 @@ python -m scripts.evaluate --split test --device 0 --output runs/test_reproducti
 
 Use `--split val` for development, or pass just one `--modelN` checkpoint.
 Outputs include checkpoint SHA-256 hashes, four overall detection metrics, per-class scores,
-predictions, and optional-to-interpret localization diagnostics. The original project test
+and predictions. The original project test
 results are already committed; do not use them for further tuning or checkpoint selection.
 Keep `models/` importable when loading custom checkpoints.
 

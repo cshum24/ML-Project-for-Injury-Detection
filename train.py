@@ -1,6 +1,7 @@
 """Train one of the final three architectures from pretrained YOLO11n weights."""
 import argparse
 import math
+import json
 from pathlib import Path
 
 import torch
@@ -9,15 +10,18 @@ import yaml
 from ultralytics.models.yolo.detect import DetectionTrainer
 
 from models.adaptive_yolo import AdaptiveDetectionTrainer
-from models.gated_yolo import FILTER_NAMES
-from scripts.dataset import DEFAULT_DATA, ROOT, configuration, verify
-from scripts.model3.monitoring import MonitoredTrainer, append_json, write_json
+from models.gated_yolo import FILTER_NAMES, GatedDetectionTrainer
+from models.data_loader import DEFAULT_DATA, ROOT, configuration, verify
+from utils import append_json, write_json
 
 
-class FinalGatedTrainer(MonitoredTrainer):
-    """Keep the final experiment's monitoring and fail-fast nonfinite behavior."""
+class FinalGatedTrainer(GatedDetectionTrainer):
+    """Record per-class validation AP and stop on nonfinite training results."""
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.add_callback('on_model_save', self.log_epoch)
+
     def log_epoch(self, trainer):
-        super().log_epoch(trainer)
         metrics = self.validator.metrics
         append_json(self.save_dir / 'per_class_ap.jsonl', dict(epoch=self.epoch + 1,
             classes=[dict(name=self.model.names[int(c)], AP50=float(a[0]), AP75=float(a[5]),
@@ -32,8 +36,8 @@ class FinalGatedTrainer(MonitoredTrainer):
         return False
 
 
-def training_configuration(model, config_path, data, weights, output, device):
-    cfg = yaml.safe_load(Path(config_path).read_text())
+def training_configuration(model, config_path, weights, output, device):
+    cfg = json.loads(Path(config_path).read_text())
     cfg.update(model=str(weights), data=str(output / 'train_val.yaml'),
                project=str(output.parent), name=output.name, exist_ok=True, device=device)
     cfg.update(lr0=.0005 if model == 3 else .001,
@@ -48,7 +52,7 @@ def main():
     parser.add_argument('--model', type=int, choices=(1, 2, 3), required=True)
     parser.add_argument('--data', type=Path, default=DEFAULT_DATA)
     parser.add_argument('--weights', type=Path, default=ROOT / 'yolo11n.pt')
-    parser.add_argument('--config', type=Path, default=ROOT / 'configs/train.yaml')
+    parser.add_argument('--config', type=Path, default=ROOT / 'experiments/base_model/params.json')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--device', default='0')
     args = parser.parse_args()
@@ -59,7 +63,7 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     (output / 'train_val.yaml').write_text(yaml.safe_dump(configuration(args.data), sort_keys=False))
-    cfg = training_configuration(args.model, args.config, args.data, args.weights.resolve(), output, args.device)
+    cfg = training_configuration(args.model, args.config, args.weights.resolve(), output, args.device)
     write_json(output / 'experiment.json', dict(model=args.model, configuration=cfg,
         initialization='Fresh enhancement, original COCO-pretrained YOLO11n', test_evaluated=False))
     if args.model == 1:

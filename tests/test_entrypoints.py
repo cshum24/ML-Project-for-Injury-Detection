@@ -3,9 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import yaml
-from scripts.dataset import ROOT, configuration
-from scripts.train import training_configuration
+import json
+from models.data_loader import ROOT, configuration
+from train import training_configuration
 
 
 class EntrypointTests(unittest.TestCase):
@@ -17,10 +17,10 @@ class EntrypointTests(unittest.TestCase):
         self.assertEqual(training, {k:v for k,v in testing.items() if k != 'test'})
 
     def test_three_models_share_settings_except_documented_changes(self):
-        source = ROOT / 'configs/train.yaml'
-        original = yaml.safe_load(source.read_text())
+        source = ROOT / 'experiments/base_model/params.json'
+        original = json.loads(source.read_text())
         with tempfile.TemporaryDirectory() as directory:
-            configs = [training_configuration(i, source, Path(directory), Path('yolo11n.pt'),
+            configs = [training_configuration(i, source, Path('yolo11n.pt'),
                        Path(directory)/f'model{i}', 'cpu') for i in (1,2,3)]
         for cfg in configs:
             for key in ('epochs','imgsz','batch','optimizer','cos_lr','lrf','seed','warmup_epochs',

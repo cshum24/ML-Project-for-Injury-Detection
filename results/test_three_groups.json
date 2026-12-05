@@ -1,0 +1,167 @@
+{
+  "split": "test",
+  "images": 571,
+  "mapping": {
+    "0": 0,
+    "1": 1,
+    "3": 2,
+    "5": 2
+  },
+  "additional_merged_nms_iou": 0.7,
+  "source": "saved frozen test predictions; no inference or retraining",
+  "models": {
+    "model1": {
+      "prediction_sha256": "fcee249895bbf136b954de986fc94670f3c4b46b18ad3ebc9b4619adb9789562",
+      "checkpoint_sha256": "2187515bd7a05ffd148dbe83b46043ddbbc78da5cfc0636ea00e12d6e62d63cc",
+      "reproduction_absolute_error": [
+        0.0,
+        0.0
+      ],
+      "merged": {
+        "mAP50": 0.7177203515561391,
+        "mAP50_95": 0.41811589085335044,
+        "classes": {
+          "abrasions": {
+            "instances": 41,
+            "AP50": 0.6346558681407205,
+            "AP50_95": 0.39163114223851136,
+            "TP_at_025": 28,
+            "FP_at_025": 14,
+            "FN_at_025": 13,
+            "precision_at_025": 0.6666666666666666,
+            "recall_at_025": 0.6829268292682927
+          },
+          "bruises": {
+            "instances": 59,
+            "AP50": 0.8310586800295268,
+            "AP50_95": 0.5024406409350936,
+            "TP_at_025": 49,
+            "FP_at_025": 24,
+            "FN_at_025": 10,
+            "precision_at_025": 0.6712328767123288,
+            "recall_at_025": 0.8305084745762712
+          },
+          "cuts_lacerations": {
+            "instances": 47,
+            "AP50": 0.6874465064981703,
+            "AP50_95": 0.3602758893864467,
+            "TP_at_025": 34,
+            "FP_at_025": 18,
+            "FN_at_025": 13,
+            "precision_at_025": 0.6538461538461539,
+            "recall_at_025": 0.723404255319149
+          }
+        },
+        "images_with_target_annotations": 124,
+        "predictions_removed_by_additional_nms": 96,
+        "test_images": 571
+      }
+    },
+    "model2": {
+      "prediction_sha256": "e2a93cd05bbf6437c23d5c3b906dd388134ca15187c1b9a809722ee627e14baa",
+      "checkpoint_sha256": "7af0972383aa3a1b3e8c816500caac7727c09e3358fb463e868a66e5f8d4b0fa",
+      "reproduction_absolute_error": [
+        0.0,
+        0.0005733887051272979
+      ],
+      "merged": {
+        "mAP50": 0.7170126084545009,
+        "mAP50_95": 0.40027209118498247,
+        "classes": {
+          "abrasions": {
+            "instances": 41,
+            "AP50": 0.6580939941675829,
+            "AP50_95": 0.40396684315864234,
+            "TP_at_025": 25,
+            "FP_at_025": 17,
+            "FN_at_025": 16,
+            "precision_at_025": 0.5952380952380952,
+            "recall_at_025": 0.6097560975609756
+          },
+          "bruises": {
+            "instances": 59,
+            "AP50": 0.7872652738168843,
+            "AP50_95": 0.4641298893120818,
+            "TP_at_025": 44,
+            "FP_at_025": 20,
+            "FN_at_025": 15,
+            "precision_at_025": 0.6875,
+            "recall_at_025": 0.7457627118644068
+          },
+          "cuts_lacerations": {
+            "instances": 47,
+            "AP50": 0.7056785573790354,
+            "AP50_95": 0.3327195410842232,
+            "TP_at_025": 36,
+            "FP_at_025": 18,
+            "FN_at_025": 11,
+            "precision_at_025": 0.6666666666666666,
+            "recall_at_025": 0.7659574468085106
+          }
+        },
+        "images_with_target_annotations": 124,
+        "predictions_removed_by_additional_nms": 98,
+        "test_images": 571
+      }
+    },
+    "model3": {
+      "prediction_sha256": "e2cc8742b766349bccea6d89f9ce354d13d24103ffa20a798ea185e9d23114f5",
+      "checkpoint_sha256": "786a34f883aec657b2149d5d23c70d3667babfcaed8c1606a86c95b710814c32",
+      "reproduction_absolute_error": [
+        0.0,
+        7.670745333754336e-05
+      ],
+      "merged": {
+        "mAP50": 0.764404870758627,
+        "mAP50_95": 0.42261572285997584,
+        "classes": {
+          "abrasions": {
+            "instances": 41,
+            "AP50": 0.7239017068668008,
+            "AP50_95": 0.42906561544379274,
+            "TP_at_025": 31,
+            "FP_at_025": 13,
+            "FN_at_025": 10,
+            "precision_at_025": 0.7045454545454546,
+            "recall_at_025": 0.7560975609756098
+          },
+          "bruises": {
+            "instances": 59,
+            "AP50": 0.8526351186228244,
+            "AP50_95": 0.496635507857561,
+            "TP_at_025": 49,
+            "FP_at_025": 10,
+            "FN_at_025": 10,
+            "precision_at_025": 0.8305084745762712,
+            "recall_at_025": 0.8305084745762712
+          },
+          "cuts_lacerations": {
+            "instances": 47,
+            "AP50": 0.716677786786256,
+            "AP50_95": 0.3421460452785738,
+            "TP_at_025": 33,
+            "FP_at_025": 13,
+            "FN_at_025": 14,
+            "precision_at_025": 0.717391304347826,
+            "recall_at_025": 0.7021276595744681
+          }
+        },
+        "images_with_target_annotations": 124,
+        "predictions_removed_by_additional_nms": 53,
+        "test_images": 571
+      }
+    }
+  },
+  "method_notes": [
+    "Original proposal mapping: abrasions=0, bruises=1, cuts=3 and laceration=5 merged into target class 2.",
+    "All 571 test images retained; predictions and annotations outside the target classes excluded from this secondary metric.",
+    "Additional NMS at IoU 0.7 applied only to the merged cuts/lacerations detections, matching the earlier three-target validation protocol.",
+    "Original ten-class AP50 was reproduced exactly for each model before computing grouped AP50.",
+    "Stricter IoU metrics from native-coordinate prediction rescoring differ slightly from official evaluation for Models 2 and 3; only AP50 from this rescore is used in the report.",
+    "Frozen checkpoints and original ten-class metrics are unchanged; no new inference, training, or test-based checkpoint selection."
+  ],
+  "rescore_script_sha256": {
+    "report_rescore_test.py": "9532b714738ad7f54cc316ef487671917d73c8ad1ad0a1fd0bff9b018892ca2a",
+    "rescore_three_classes.py": "592a8e928c037bd737d4b5610c584ee5c6aa184791c1c25ad8d1a7dc976e4010"
+  }
+}

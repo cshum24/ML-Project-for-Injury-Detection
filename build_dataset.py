@@ -13,7 +13,7 @@ import shutil
 from PIL import Image, ImageOps
 import PIL
 import yaml
-from .annotation_similarity import resolve_similar
+from scripts.annotation_similarity import resolve_similar
 
 
 def sha(path):

@@ -2,9 +2,8 @@
 
 ## Required artifacts
 
-This repository provides code, configuration, dataset provenance, evaluation results, and
-the report. Image data and model weights are stored separately and are not downloaded by
-the scripts. A fresh clone alone cannot reproduce the reported scores.
+This repository provides code, configuration, dataset provenance, and evaluation results.
+Image data and model weights are stored separately and are not downloaded by the scripts. A fresh clone alone cannot reproduce the reported scores.
 
 Obtain the frozen `corrected_v2` release and place it under `data/corrected_v2/`, or supply
 `--data`. It contains 3,785 training images / 4,481 annotations, 1,130 validation images /
@@ -13,14 +12,14 @@ checksums, approved correction records, and source grouping are under `dataset/`
 
 The original export is from
 [AI–4 MiliTech on Roboflow Universe](https://universe.roboflow.com/car-damage-assesment-ma6gg/ai-4-militech-n1qi9),
-under CC BY 4.0. `scripts/prepare_dataset.py` and the decisions in `reports/` document the
+under CC BY 4.0. `build_dataset.py` and the decisions in `reports/` document the
 initial cleaning. Subsequent manual annotation and collage corrections are recorded in
 `dataset/corrections.json`; running initial cleaning alone does **not** recreate the frozen
 release. Historical paths in provenance records describe the original operations.
 Known source variants were grouped, but patient identities were unavailable, so grouping
 does not establish patient-level independence. Corrections left validation/test unchanged.
 
-Run `python -m scripts.dataset` to verify the frozen files. Its checksum manifest SHA-256 is
+Run `python -m models.data_loader` to verify the frozen files. Its checksum manifest SHA-256 is
 `2eef0a472fc8ae679b5eb382e01a3afd739d93fb5ecb080a04424863cabbca83`.
 
 Fresh training also needs the original COCO-pretrained `yolo11n.pt` (not a trained project
@@ -57,7 +56,10 @@ Use the commands in the root README. The reported AWS environment used PyTorch 2
 Ultralytics 8.4.208, and an A10G GPU. Install a compatible CUDA PyTorch/torchvision pair for
 your environment; local CPU tests are not a claim of numerical equivalence to GPU training.
 
-The consolidated entry points preserve the model implementations and final settings.
+The root entry points preserve the model implementations and final settings.
+Shared hyperparameters are in `experiments/base_model/params.json`; `train.py` applies
+the documented model-specific learning rate and patience. Auxiliary gate probes,
+box-only diagnostics, and alternate localization checkpoints are omitted.
 Training uses only training and validation splits. Model 3 uses the original gated
 architecture with per-filter min–max normalization and lr0=0.0005; it does not add LayerNorm.
 It completed 100 epochs with a native resume after epoch 93. That resume restored the
@@ -73,10 +75,16 @@ see identical ground truth, records checkpoint hashes, and saves predictions. Va
 the default; test inference requires `--split test`. Do not tune models or select checkpoints
 from test scores.
 
-`results/test.json` contains the final four report metrics and per-class scores, together
-with supplementary box diagnostics. `results/validation.json` compares original Model 3
-with the selected lower-learning-rate run on validation data. The `model2_*` files preserve
+`results/test.json` contains the final four report metrics and per-class scores.
+`results/validation.json` compares original Model 3 with the selected lower-learning-rate
+run on validation data. The `model2_*` files preserve
 the validation and filter-analysis evidence used in the report; they are not test analyses.
+
+`results/test_three_groups.json` supports the report's three-group AP50 figure.
+It rescored saved predictions from the same frozen checkpoints across all 571 test images,
+merging cuts and lacerations with within-group NMS at IoU 0.7. These secondary scores
+do not replace the ten-class evaluation. The file preserves the scoring method and
+checkpoint/prediction hashes; no new inference or test-based selection was performed.
 
 ## Report and cleanup
 
@@ -87,8 +95,10 @@ Unpublished experimental variants, cloud launch/shutdown scripts, intermediate r
 and galleries were moved to the local ignored folder
 `.local-archive/2026-12-04-repo-cleanup/`. Its inventory records the cleanup. Previously
 committed files remain recoverable in Git history. The archive is not part of a GitHub clone.
-The active repository retains the final models, data provenance, useful tests, and evidence. Data, weights, prediction caches, and logs remain in their existing local/cloud
-locations rather than being deleted.
+The report-focused cleanup also preserves the previous code and evidence locally under
+`.local-archive/2026-12-04-report-focused-cleanup/`.
+The active repository retains the final models, data provenance, useful tests, and evidence.
+Data, weights, prediction caches, and logs remain in their existing local/cloud locations.
 
 The portable commands do not provision or stop AWS. Account-specific orchestration is kept
 outside the public code; any future cloud run needs its own shutdown and budget controls.

@@ -11,8 +11,8 @@ from ultralytics import YOLO
 
 from models.adaptive_yolo import AdaptiveDetectionModel
 from models.gated_yolo import GatedDetectionModel
-from scripts.dataset import DEFAULT_DATA, configuration, verify
-from scripts.model3.monitoring import LocalizationValidator, write_json
+from models.data_loader import DEFAULT_DATA, configuration, verify
+from utils import PredictionValidator, write_json
 
 
 def main():
@@ -59,7 +59,7 @@ def main():
             assert not hasattr(model.model.enhancement, 'controller_norm')
         assert model.model.yaml['scale'] == 'n'
         captures = []
-        class Capture(LocalizationValidator):
+        class Capture(PredictionValidator):
             def get_stats(self):
                 stats = super().get_stats()
                 captures.append(self)
@@ -76,7 +76,7 @@ def main():
         else:
             assert truth == expected_truth
         result = dict(**info, split=args.split, images=len(records), overall=metrics.results_dict,
-                      per_class=metrics.summary(), localization=validator.localization)
+                      per_class=metrics.summary())
         write_json(folder / 'predictions.json', records)
         write_json(folder / 'metrics.json', result)
         results[name] = result

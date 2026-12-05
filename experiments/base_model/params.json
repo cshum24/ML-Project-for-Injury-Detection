@@ -1,0 +1,23 @@
+{
+  "epochs": 100,
+  "patience": 20,
+  "imgsz": 640,
+  "batch": 8,
+  "workers": 0,
+  "seed": 42,
+  "deterministic": true,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "lrf": 0.01,
+  "cos_lr": true,
+  "warmup_epochs": 3,
+  "weight_decay": 0.0005,
+  "mosaic": 0.5,
+  "close_mosaic": 10,
+  "fliplr": 0.5,
+  "hsv_h": 0.0,
+  "hsv_s": 0.0,
+  "hsv_v": 0.0,
+  "mixup": 0.0,
+  "plots": true
+}

@@ -2,7 +2,7 @@ import copy
 import hashlib
 import json
 import unittest
-from scripts.prepare_dataset import reviewed_selections
+from build_dataset import reviewed_selections
 
 
 class VisualReviewTests(unittest.TestCase):

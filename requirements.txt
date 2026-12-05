@@ -1,6 +1,6 @@
--r data.txt
+Pillow==13.0.0
+PyYAML==6.0.3
 ultralytics==8.4.208
 # Install the PyTorch/torchvision build appropriate for your CPU or CUDA system
 # first. Reported AWS runs used torch 2.12.0; local tests used torch 2.15.0.
 # Do not replace a working CUDA runtime with the former macOS-specific pins.
-scipy>=1.13,<2

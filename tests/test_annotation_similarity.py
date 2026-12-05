@@ -1,5 +1,5 @@
 import unittest
-from scripts.annotation_similarity import box_iou, set_similarity, resolve_similar
+from scripts.annotation_similarity import set_similarity, resolve_similar
 
 class SimilarityTests(unittest.TestCase):
     def test_exact_and_reordered(self):
